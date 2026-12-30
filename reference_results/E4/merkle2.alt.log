@@ -1,0 +1,5 @@
+=== SOFTWARE-PIPELINED self-hosted prover (merkle2_w0): 2000 proofs ===
+  total 3462.870 ms  ->  1.731 ms/proof  (578 proofs/s)
+  AB: witnesses=2 order=alt fault=0 | proofs whose predecessor had a different witness: 1999 | MISMATCHING PROOFS: 0 of 2000
+  (single-proof latency: ./host_prover <xclbin> 20 merkle2_w0)
+  [PASS -- every proof's a0/a1 + chall1 + chi correct]

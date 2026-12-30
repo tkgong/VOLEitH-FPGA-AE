@@ -1,0 +1,14 @@
+[ok]   reference proof tail loaded
+[ok]   opening (16 x 8 siblings + hidden-leaf commitment) == CPU prover
+[ok]   h_com rebuilt from the opening == h_com of the full trees
+[ok]   h_com from the 4-thread pool agrees
+[ok]   a flipped sibling bit changes h_com (negative control)
+[ok]   v* = sum v_i X^i == CPU prover
+[ok]   u* = sum u_i X^i == CPU prover
+[ok]   b~ = a0 + v*
+[ok]   a~ = a1 + u*
+[skip] uv dump has 23341 coords (< l+128 = 23469): raw-V mask path is checked on the board
+[ok]   chi re-derived == CPU prover
+[ok]   chall3 = merlin(b~, a~, assert_zero) == CPU prover
+timing: opening 9.16 us | v* from raw V 0.0 us | h_com reconstruct 508 us (1 thread) / 149 us (4 helper threads)
+ALL OK

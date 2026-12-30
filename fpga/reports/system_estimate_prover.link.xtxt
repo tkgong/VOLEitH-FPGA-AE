@@ -1,0 +1,391 @@
+===============================================================================
+Version:    v++ v2023.2 (64-bit)
+Build:      SW Build 4026344 on 2023-10-11-15:42:10
+Copyright:  Copyright 1986-2023 Xilinx, Inc. All Rights Reserved.
+Created:    Wed Dec  2 01:41:33 2026
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             prover.link
+Target Device:           xilinx:u280:gen3x16_xdma_1:202211.1
+Target Clock:            300.000000MHz
+Total number of kernels: 2
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name       Type  Target              OpenCL Library  Compute Units
+----------------  ----  ------------------  --------------  -------------
+vliw_gate_eval    c     fpga0:OCL_REGION_0  prover.link     1
+commit_hash_half  c     fpga0:OCL_REGION_0  prover.link     2
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     prover.link
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit  Kernel Name       Module Name                                                  Target Frequency  Estimated Frequency
+------------  ----------------  -----------------------------------------------------------  ----------------  -------------------
+CH0           commit_hash_half  entry_proc                                                   300.300293        821.692688
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             300.300293        411.015198
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              300.300293        411.015198
+CH0           commit_hash_half  vh_pf                                                        300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            300.300293        411.015198
+CH0           commit_hash_half  mmo1                                                         300.300293        542.005432
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             300.300293        361.794495
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            300.300293        381.679413
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            300.300293        419.111511
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           300.300293        447.627594
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           300.300293        381.679413
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           300.300293        381.533752
+CH0           commit_hash_half  kround_theta                                                 300.300293        1153.40259
+CH0           commit_hash_half  kround_rpci                                                  300.300293        3460.20752
+CH0           commit_hash_half  keccak_rblk                                                  300.300293        505.816895
+CH0           commit_hash_half  keccak_f1600                                                 300.300293        505.816895
+CH0           commit_hash_half  h0_leaf_sweep                                                300.300293        382.55545
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   300.300293        458.295166
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   300.300293        505.816895
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  300.300293        405.514984
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  300.300293        505.816895
+CH0           commit_hash_half  shake128_coms_x8                                             300.300293        405.514984
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           300.300293        449.034576
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            300.300293        382.55545
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            300.300293        382.55545
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            300.300293        414.250214
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            300.300293        436.109894
+CH0           commit_hash_half  gf128_mul_shared                                             300.300293        411.692078
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            300.300293        411.692078
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            300.300293        411.692078
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            300.300293        421.22998
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            300.300293        411.692078
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            300.300293        436.109894
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         300.300293        384.467499
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         300.300293        402.090881
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           300.300293        593.119812
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           300.300293        409.83606
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            300.300293        411.015198
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            300.300293        411.015198
+CH0           commit_hash_half  ch_main                                                      300.300293        361.794495
+CH0           commit_hash_half  commit_hash_half                                             300.300293        361.794495
+CH1           commit_hash_half  entry_proc                                                   300.300293        821.692688
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             300.300293        411.015198
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              300.300293        411.015198
+CH1           commit_hash_half  vh_pf                                                        300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            300.300293        411.015198
+CH1           commit_hash_half  mmo1                                                         300.300293        542.005432
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             300.300293        361.794495
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            300.300293        381.679413
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            300.300293        419.111511
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           300.300293        447.627594
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           300.300293        381.679413
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           300.300293        381.533752
+CH1           commit_hash_half  kround_theta                                                 300.300293        1153.40259
+CH1           commit_hash_half  kround_rpci                                                  300.300293        3460.20752
+CH1           commit_hash_half  keccak_rblk                                                  300.300293        505.816895
+CH1           commit_hash_half  keccak_f1600                                                 300.300293        505.816895
+CH1           commit_hash_half  h0_leaf_sweep                                                300.300293        382.55545
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   300.300293        458.295166
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   300.300293        505.816895
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  300.300293        405.514984
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  300.300293        505.816895
+CH1           commit_hash_half  shake128_coms_x8                                             300.300293        405.514984
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           300.300293        449.034576
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            300.300293        382.55545
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            300.300293        382.55545
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            300.300293        414.250214
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            300.300293        436.109894
+CH1           commit_hash_half  gf128_mul_shared                                             300.300293        411.692078
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            300.300293        411.692078
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            300.300293        411.692078
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            300.300293        421.22998
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            300.300293        411.692078
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            300.300293        436.109894
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         300.300293        384.467499
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         300.300293        402.090881
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           300.300293        593.119812
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           300.300293        409.83606
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            300.300293        411.015198
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            300.300293        411.015198
+CH1           commit_hash_half  ch_main                                                      300.300293        361.794495
+CH1           commit_hash_half  commit_hash_half                                             300.300293        361.794495
+ge            vliw_gate_eval    entry_proc                                                   120.048019        709.219849
+ge            vliw_gate_eval    vge_fetch_bundles_Pipeline_VITIS_LOOP_1206_1                 120.048019        164.392563
+ge            vliw_gate_eval    vge_fetch_bundles                                            120.048019        164.392563
+ge            vliw_gate_eval    gf128_mul_shared                                             120.048019        164.934845
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1239_1                120.048019        164.934845
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1245_2                120.048019        164.934845
+ge            vliw_gate_eval    vge_gen_challenges                                           120.048019        164.934845
+ge            vliw_gate_eval    vge_body_Block_entry14_proc                                  120.048019        1136.36365
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_1                         120.048019        164.392563
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1436_2                        120.048019        164.392563
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_11                        120.048019        164.392563
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1496_4                        120.048019        164.392563
+ge            vliw_gate_eval    vge_attach                                                   120.048019        164.392563
+ge            vliw_gate_eval    vge_execute_Pipeline_VITIS_LOOP_1764_3                       120.048019        150.647781
+ge            vliw_gate_eval    vge_execute                                                  120.048019        150.647781
+ge            vliw_gate_eval    vge_acc_stage1_Pipeline_VITIS_LOOP_1954_1                    120.048019        164.934845
+ge            vliw_gate_eval    vge_acc_stage1                                               120.048019        164.934845
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1336_3                         120.048019        405.514984
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1314_2                         120.048019        164.392563
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1293_1                         120.048019        164.392563
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1345_4                         120.048019        877.963074
+ge            vliw_gate_eval    vge_terms                                                    120.048019        164.392563
+ge            vliw_gate_eval    vge_acc_stage2_Pipeline_VITIS_LOOP_1993_1                    120.048019        164.934845
+ge            vliw_gate_eval    vge_acc_stage2                                               120.048019        164.392563
+ge            vliw_gate_eval    vge_body                                                     120.048019        150.647781
+ge            vliw_gate_eval    vliw_gate_eval                                               120.048019        150.647781
+
+Latency Information
+Compute Unit  Kernel Name       Module Name                                                  Start Interval   Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+------------  ----------------  -----------------------------------------------------------  ---------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+CH0           commit_hash_half  entry_proc                                                   0                0              0             0               0 ns             0 ns            0 ns
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             157 ~ 3101       157            1629          3101            0.523 us         5.429 us        10.336 us
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              5 ~ 51           5              28            51              16.665 ns        93.324 ns       0.170 us
+CH0           commit_hash_half  vh_pf                                                        1 ~ 95522        1              12669         95522           3.333 ns         42.226 us       0.318 ms
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            68               68             68            68              0.227 us         0.227 us        0.227 us
+CH0           commit_hash_half  mmo1                                                         1                10             10            10              33.330 ns        33.330 ns       33.330 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             14               14             14            14              46.662 ns        46.662 ns       46.662 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            16 ~ 356         16             186           356             53.328 ns        0.620 us        1.187 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            8 ~ 516          8              262           516             26.664 ns        0.873 us        1.720 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           25               25             25            25              83.325 ns        83.325 ns       83.325 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           2052             2052           2052          2052            6.839 us         6.839 us        6.839 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           11               11             11            11              36.663 ns        36.663 ns       36.663 ns
+CH0           commit_hash_half  kround_theta                                                 1                1              1             1               3.333 ns         3.333 ns        3.333 ns
+CH0           commit_hash_half  kround_rpci                                                  1                1              1             1               3.333 ns         3.333 ns        3.333 ns
+CH0           commit_hash_half  keccak_rblk                                                  1                30             30            30              99.990 ns        99.990 ns       99.990 ns
+CH0           commit_hash_half  keccak_f1600                                                 2                61             61            61              0.203 us         0.203 us        0.203 us
+CH0           commit_hash_half  h0_leaf_sweep                                                2113             2113           2113          2113            7.043 us         7.043 us        7.043 us
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   175              175            175           175             0.583 us         0.583 us        0.583 us
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   252              252            252           252             0.840 us         0.840 us        0.840 us
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  132              132            132           132             0.440 us         0.440 us        0.440 us
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  252              252            252           252             0.840 us         0.840 us        0.840 us
+CH0           commit_hash_half  shake128_coms_x8                                             21080            21080          21080         21080           70.260 us        70.260 us       70.260 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           10               10             10            10              33.330 ns        33.330 ns       33.330 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            2051             2051           2051          2051            6.836 us         6.836 us        6.836 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            11               11             11            11              36.663 ns        36.663 ns       36.663 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            2052             2052           2052          2052            6.839 us         6.839 us        6.839 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            2051             2051           2051          2051            6.836 us         6.836 us        6.836 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            14459 ~ 36499    14459          25099         36499           48.192 us        83.655 us       0.122 ms
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           23 ~ 53          23             38            53              76.659 ns        0.127 us        0.177 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           1224 ~ 3528      1224           2376          3528            4.080 us         7.919 us        11.759 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           undef            undef          undef         undef           undef            undef           undef
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            66 ~ 67          66             66            67              0.220 us         0.220 us        0.223 us
+CH0           commit_hash_half  gf128_mul_shared                                             1                21             21            21              69.993 ns        69.993 ns       69.993 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            27 ~ 378         27             202           378             89.991 ns        0.673 us        1.260 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            29 ~ 60028       29             30028         60028           96.657 ns        0.100 ms        0.200 ms
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            4 ~ 5            4              4             5               13.332 ns        13.332 ns       16.665 ns
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            154 ~ 156        154            155           156             0.513 us         0.517 us        0.520 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            66 ~ 67          66             66            67              0.220 us         0.220 us        0.223 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         282 ~ 286        282            282           286             0.940 us         0.940 us        0.953 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         9221             9221           9221          9221            30.734 us        30.734 us       30.734 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           146              146            146           146             0.487 us         0.487 us        0.487 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           147              147            147           147             0.490 us         0.490 us        0.490 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            39               39             39            39              0.130 us         0.130 us        0.130 us
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            147              147            147           147             0.490 us         0.490 us        0.490 us
+CH0           commit_hash_half  ch_main                                                      undef            undef          undef         undef           undef            undef           undef
+CH0           commit_hash_half  commit_hash_half                                             undef            undef          undef         undef           undef            undef           undef
+CH1           commit_hash_half  entry_proc                                                   0                0              0             0               0 ns             0 ns            0 ns
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             157 ~ 3101       157            1629          3101            0.523 us         5.429 us        10.336 us
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              5 ~ 51           5              28            51              16.665 ns        93.324 ns       0.170 us
+CH1           commit_hash_half  vh_pf                                                        1 ~ 95522        1              12669         95522           3.333 ns         42.226 us       0.318 ms
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            68               68             68            68              0.227 us         0.227 us        0.227 us
+CH1           commit_hash_half  mmo1                                                         1                10             10            10              33.330 ns        33.330 ns       33.330 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             14               14             14            14              46.662 ns        46.662 ns       46.662 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            16 ~ 356         16             186           356             53.328 ns        0.620 us        1.187 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            8 ~ 516          8              262           516             26.664 ns        0.873 us        1.720 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           25               25             25            25              83.325 ns        83.325 ns       83.325 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           2052             2052           2052          2052            6.839 us         6.839 us        6.839 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           11               11             11            11              36.663 ns        36.663 ns       36.663 ns
+CH1           commit_hash_half  kround_theta                                                 1                1              1             1               3.333 ns         3.333 ns        3.333 ns
+CH1           commit_hash_half  kround_rpci                                                  1                1              1             1               3.333 ns         3.333 ns        3.333 ns
+CH1           commit_hash_half  keccak_rblk                                                  1                30             30            30              99.990 ns        99.990 ns       99.990 ns
+CH1           commit_hash_half  keccak_f1600                                                 2                61             61            61              0.203 us         0.203 us        0.203 us
+CH1           commit_hash_half  h0_leaf_sweep                                                2113             2113           2113          2113            7.043 us         7.043 us        7.043 us
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   175              175            175           175             0.583 us         0.583 us        0.583 us
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   252              252            252           252             0.840 us         0.840 us        0.840 us
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  132              132            132           132             0.440 us         0.440 us        0.440 us
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  252              252            252           252             0.840 us         0.840 us        0.840 us
+CH1           commit_hash_half  shake128_coms_x8                                             21080            21080          21080         21080           70.260 us        70.260 us       70.260 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           10               10             10            10              33.330 ns        33.330 ns       33.330 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            2051             2051           2051          2051            6.836 us         6.836 us        6.836 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            11               11             11            11              36.663 ns        36.663 ns       36.663 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            2052             2052           2052          2052            6.839 us         6.839 us        6.839 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            2051             2051           2051          2051            6.836 us         6.836 us        6.836 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            14459 ~ 36499    14459          25099         36499           48.192 us        83.655 us       0.122 ms
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           23 ~ 53          23             38            53              76.659 ns        0.127 us        0.177 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           1224 ~ 3528      1224           2376          3528            4.080 us         7.919 us        11.759 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           undef            undef          undef         undef           undef            undef           undef
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            66 ~ 67          66             66            67              0.220 us         0.220 us        0.223 us
+CH1           commit_hash_half  gf128_mul_shared                                             1                21             21            21              69.993 ns        69.993 ns       69.993 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            27 ~ 378         27             202           378             89.991 ns        0.673 us        1.260 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            29 ~ 60028       29             30028         60028           96.657 ns        0.100 ms        0.200 ms
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            4 ~ 5            4              4             5               13.332 ns        13.332 ns       16.665 ns
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            154 ~ 156        154            155           156             0.513 us         0.517 us        0.520 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            66 ~ 67          66             66            67              0.220 us         0.220 us        0.223 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         282 ~ 286        282            282           286             0.940 us         0.940 us        0.953 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         9221             9221           9221          9221            30.734 us        30.734 us       30.734 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           146              146            146           146             0.487 us         0.487 us        0.487 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           147              147            147           147             0.490 us         0.490 us        0.490 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            39               39             39            39              0.130 us         0.130 us        0.130 us
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            147              147            147           147             0.490 us         0.490 us        0.490 us
+CH1           commit_hash_half  ch_main                                                      undef            undef          undef         undef           undef            undef           undef
+CH1           commit_hash_half  commit_hash_half                                             undef            undef          undef         undef           undef            undef           undef
+ge            vliw_gate_eval    entry_proc                                                   0                0              0             0               0 ns             0 ns            0 ns
+ge            vliw_gate_eval    vge_fetch_bundles_Pipeline_VITIS_LOOP_1206_1                 52242 ~ 60003    52242          52242         60003           0.435 ms         0.435 ms        0.500 ms
+ge            vliw_gate_eval    vge_fetch_bundles                                            52315 ~ 60076    52315          52315         60076           0.436 ms         0.436 ms        0.501 ms
+ge            vliw_gate_eval    gf128_mul_shared                                             1                10             10            10              83.330 ns        83.330 ns       83.330 ns
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1239_1                179              179            179           179             1.492 us         1.492 us        1.492 us
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1245_2                22587 ~ 25014    22587          22587         25014           0.188 ms         0.188 ms        0.208 ms
+ge            vliw_gate_eval    vge_gen_challenges                                           22771 ~ 25198    22771          22771         25198           0.190 ms         0.190 ms        0.210 ms
+ge            vliw_gate_eval    vge_body_Block_entry14_proc                                  0                0              0             0               0 ns             0 ns            0 ns
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_1                         201              201            201           201             1.675 us         1.675 us        1.675 us
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1436_2                        586              586            586           586             4.883 us         4.883 us        4.883 us
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_11                        201              201            201           201             1.675 us         1.675 us        1.675 us
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1496_4                        77 ~ 65612       77             1276          65612           0.642 us         10.633 us       0.547 ms
+ge            vliw_gate_eval    vge_attach                                                   672 ~ 8435518    672            68053         8435518         5.600 us         0.567 ms        70.293 ms
+ge            vliw_gate_eval    vge_execute_Pipeline_VITIS_LOOP_1764_3                       53073 ~ 73802    53073          53573         73802           0.442 ms         0.446 ms        0.615 ms
+ge            vliw_gate_eval    vge_execute                                                  53077 ~ 73875    53077          53612         73875           0.442 ms         0.447 ms        0.616 ms
+ge            vliw_gate_eval    vge_acc_stage1_Pipeline_VITIS_LOOP_1954_1                    14 ~ 65550       14             22587         65550           0.117 us         0.188 ms        0.546 ms
+ge            vliw_gate_eval    vge_acc_stage1                                               16 ~ 65552       16             22589         65552           0.133 us         0.188 ms        0.546 ms
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1336_3                         3 ~ 65539        3              22576         65539           24.999 ns        0.188 ms        0.546 ms
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1314_2                         72 ~ 131143      72             22671         131143          0.600 us         0.189 ms        1.093 ms
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1293_1                         4 ~ 65539        4              22576         65539           33.332 ns        0.188 ms        0.546 ms
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1345_4                         3 ~ 4            3              3             4               24.999 ns        24.999 ns       33.332 ns
+ge            vliw_gate_eval    vge_terms                                                    7 ~ 131152       7              22642         131152          58.331 ns        0.189 ms        1.093 ms
+ge            vliw_gate_eval    vge_acc_stage2_Pipeline_VITIS_LOOP_1993_1                    14 ~ 65550       14             22587         65550           0.117 us         0.188 ms        0.546 ms
+ge            vliw_gate_eval    vge_acc_stage2                                               85 ~ 65621       85             22658         65621           0.708 us         0.189 ms        0.547 ms
+ge            vliw_gate_eval    vge_body                                                     53078 ~ 8435519  53225          68053         8435518         0.444 ms         0.567 ms        70.293 ms
+ge            vliw_gate_eval    vliw_gate_eval                                               53228 ~ 8435521  53227          68055         8435520         0.444 ms         0.567 ms        70.293 ms
+
+Area Information
+Compute Unit  Kernel Name       Module Name                                                  FF      LUT     DSP  BRAM  URAM
+------------  ----------------  -----------------------------------------------------------  ------  ------  ---  ----  ----
+CH0           commit_hash_half  entry_proc                                                   2       164     0    0     0
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             1440    920     0    0     0
+CH0           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              808     173     0    0     0
+CH0           commit_hash_half  vh_pf                                                        3458    2419    0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            1238    210     0    0     0
+CH0           commit_hash_half  mmo1                                                         843     10530   0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             1697    2299    0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            2468    145     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            2451    619     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           678     419     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           2154    379     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           143     79      0    0     0
+CH0           commit_hash_half  kround_theta                                                 3201    3550    0    0     0
+CH0           commit_hash_half  kround_rpci                                                  3201    5214    0    0     0
+CH0           commit_hash_half  keccak_rblk                                                  81647   107987  0    0     0
+CH0           commit_hash_half  keccak_f1600                                                 83281   108385  0    0     0
+CH0           commit_hash_half  h0_leaf_sweep                                                84665   108596  0    0     0
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   13598   4516    0    0     0
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   77      4489    0    0     0
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  8805    3232    0    0     0
+CH0           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  12877   3489    0    0     0
+CH0           commit_hash_half  shake128_coms_x8                                             62023   19194   0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           10      62      0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            531     439     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            523     305     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            1312    252     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            167     77      0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            10303   28937   0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           1773    753     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           1492    736     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           651     204     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            9       55      0    0     0
+CH0           commit_hash_half  gf128_mul_shared                                             4742    42279   0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            796     379     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            3716    5212    0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            644     435     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            644     196     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            9       55      0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         921     652     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         674     649     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           10      57      0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           55      359     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            525     307     0    0     0
+CH0           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            31      210     0    0     0
+CH0           commit_hash_half  ch_main                                                      291120  464472  0    52    70
+CH0           commit_hash_half  commit_hash_half                                             310411  482448  0    150   70
+CH1           commit_hash_half  entry_proc                                                   2       164     0    0     0
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_546_2_VITIS_LOOP_547_3             1440    920     0    0     0
+CH1           commit_hash_half  vh_pf_Pipeline_VITIS_LOOP_555_4                              808     173     0    0     0
+CH1           commit_hash_half  vh_pf                                                        3458    2419    0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_711_2                            1238    210     0    0     0
+CH1           commit_hash_half  mmo1                                                         843     10530   0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_86_1                             1697    2299    0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_143_6                            2468    145     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_160_8                            2451    619     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_174_10                           678     419     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_190_11                           2154    379     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_204_13                           143     79      0    0     0
+CH1           commit_hash_half  kround_theta                                                 3201    3550    0    0     0
+CH1           commit_hash_half  kround_rpci                                                  3201    5214    0    0     0
+CH1           commit_hash_half  keccak_rblk                                                  81647   107987  0    0     0
+CH1           commit_hash_half  keccak_f1600                                                 83281   108385  0    0     0
+CH1           commit_hash_half  h0_leaf_sweep                                                84665   108596  0    0     0
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_247_4                   13598   4516    0    0     0
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_262_5                   77      4489    0    0     0
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_280_8_VITIS_LOOP_281_9  8805    3232    0    0     0
+CH1           commit_hash_half  shake128_coms_x8_Pipeline_VITIS_LOOP_292_11                  12877   3489    0    0     0
+CH1           commit_hash_half  shake128_coms_x8                                             62023   19194   0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_223_14                           10      62      0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_732_6                            531     439     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_736_7                            523     305     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_758_9                            1312    252     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_753_8                            167     77      0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_64_2_VITIS_LOOP_103_3            10303   28937   0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_806_13                           1773    753     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_829_14                           1492    736     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_845_15                           651     204     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_254_1                            9       55      0    0     0
+CH1           commit_hash_half  gf128_mul_shared                                             4742    42279   0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_308_4                            796     379     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_331_6                            3716    5212    0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_383_7                            644     435     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_403_8                            644     196     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_410_9                            9       55      0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_411_10_VITIS_LOOP_412_11         921     652     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_430_12_VITIS_LOOP_431_13         674     649     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_475_15                           10      57      0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_461_14                           55      359     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_594_2                            525     307     0    0     0
+CH1           commit_hash_half  ch_main_Pipeline_VITIS_LOOP_595_3                            31      210     0    0     0
+CH1           commit_hash_half  ch_main                                                      291120  464472  0    52    70
+CH1           commit_hash_half  commit_hash_half                                             310411  482448  0    150   70
+ge            vliw_gate_eval    entry_proc                                                   3       47      0    0     0
+ge            vliw_gate_eval    vge_fetch_bundles_Pipeline_VITIS_LOOP_1206_1                 228     135     0    0     0
+ge            vliw_gate_eval    vge_fetch_bundles                                            394     710     0    0     0
+ge            vliw_gate_eval    gf128_mul_shared                                             1864    42279   0    0     0
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1239_1                153     164     0    0     0
+ge            vliw_gate_eval    vge_gen_challenges_Pipeline_VITIS_LOOP_1245_2                254     179     0    0     0
+ge            vliw_gate_eval    vge_gen_challenges                                           2537    43005   0    0     0
+ge            vliw_gate_eval    vge_body_Block_entry14_proc                                  34      59      0    0     0
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_1                         472     449     0    0     0
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1436_2                        748     1440    0    0     0
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_146_11                        472     449     0    0     0
+ge            vliw_gate_eval    vge_attach_Pipeline_VITIS_LOOP_1496_4                        22791   3841    0    0     0
+ge            vliw_gate_eval    vge_attach                                                   227025  10353   0    0     0
+ge            vliw_gate_eval    vge_execute_Pipeline_VITIS_LOOP_1764_3                       9367    27609   0    0     64
+ge            vliw_gate_eval    vge_execute                                                  9696    29027   0    0     64
+ge            vliw_gate_eval    vge_acc_stage1_Pipeline_VITIS_LOOP_1954_1                    3095    42413   0    0     0
+ge            vliw_gate_eval    vge_acc_stage1                                               3100    42996   0    0     0
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1336_3                         2       29      0    0     0
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1314_2                         1937    1040    0    0     0
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1293_1                         327     186     0    0     0
+ge            vliw_gate_eval    vge_terms_Pipeline_VITIS_LOOP_1345_4                         2       20      0    0     0
+ge            vliw_gate_eval    vge_terms                                                    3090    4462    0    0     64
+ge            vliw_gate_eval    vge_acc_stage2_Pipeline_VITIS_LOOP_1993_1                    4607    84909   0    0     0
+ge            vliw_gate_eval    vge_acc_stage2                                               4739    85296   0    0     0
+ge            vliw_gate_eval    vge_body                                                     261167  221975  0    66    128
+ge            vliw_gate_eval    vliw_gate_eval                                               286189  242652  0    262   128
+-------------------------------------------------------------------------------

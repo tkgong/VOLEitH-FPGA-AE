@@ -1,0 +1,33 @@
+== 1. environment
+[ok] XRT: 2.16.204
+[ok] Alveo U280 at 0000:01:00.1: xilinx_u280_gen3x16_xdma_base_1
+[ok] bitstream 9763e0f8a891… (78M)
+[ok] cargo 1.95.0 (f2d3ce0bd 2026-03-21) (the toolchain pinned in baseline/rust-toolchain)
+[ok] password-less sudo (governor switch, RAPL for E2)
+     cpufreq governor now: ondemand   CPU: Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+== 2. hosts
+[ok] host binaries present
+== 3. host protocol code against the CPU prover's dumps (no FPGA)
+[ok] pt_test sha256: ALL OK (11 checks)
+governor: performance   Mon 28 Dec 2026 10:19:36 PM EST
+== 4. board: SHA-256, complete protocol
+[ok] single proof: latency 1.981 ms, bit-exact vs CPU prover
+[ok] pipelined prover: 1.065 ms/proof (paper: 1.07), 500 proofs bit-exact
+[ok] pipelined verifier: 1.170 ms/proof (paper: 1.18), accepts honest, rejects corrupted
+== 5. CPU baseline: SHA-256 prove (criterion; 20 s, and silent for about 5 minutes the first time, while the workspace compiles)
+[ok] CPU sha256_prove: 7.0545 ms (paper: 7.06)
+governor restored: ondemand
+
+===== summary =====
+OK    XRT: 2.16.204
+OK    Alveo U280 at 0000:01:00.1: xilinx_u280_gen3x16_xdma_base_1
+OK    bitstream 9763e0f8a891… (78M)
+OK    cargo 1.95.0 (f2d3ce0bd 2026-03-21) (the toolchain pinned in baseline/rust-toolchain)
+OK    password-less sudo (governor switch, RAPL for E2)
+OK    host binaries present
+OK    pt_test sha256: ALL OK (11 checks)
+OK    single proof: latency 1.981 ms, bit-exact vs CPU prover
+OK    pipelined prover: 1.065 ms/proof (paper: 1.07), 500 proofs bit-exact
+OK    pipelined verifier: 1.170 ms/proof (paper: 1.18), accepts honest, rejects corrupted
+OK    CPU sha256_prove: 7.0545 ms (paper: 7.06)
+kick-the-tires: all OK

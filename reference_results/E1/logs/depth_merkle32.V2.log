@@ -1,0 +1,12 @@
+FULL-FPGA verifier: merkle32 l=739264 l_hat=739536 ands=730528 bundles=1689320
+[ok] VOLE-hash check + chall1' (pipe)
+[ok] VERIFY ACCEPT (all 60 proofs)
+[ok] NEGATIVE control: corrupted d REJECTED
+[ok] NEGATIVE control 2: corrupted opening (hidden-leaf commitment) REJECTED
+  PROF per proof: wait mode6 10.244 | chall1' (incl. tree-commitment check) 3.936 | drain ge(i-1)+decide 11.075 | q* under mode3 1.102 | rest of mode3 0.122 | h_V'+chi' 2.742 ms
+  complete verifier: Delta+opening from the proof, tree commitments rebuilt on the host, accept iff chall3' == chall3
+
+=== SW-PIPELINED FULL ON-FPGA VERIFIER (merkle32) -- SAME xclbin as the prover ===
+  60 proofs, total 1778.537 ms  ->  29.642 ms/proof  (34 verifies/s)
+  steady state = max(CH0||CH1 mode6, ge pass4+pass5), not their sum
+  [PASS -- accepts honest proofs, rejects corrupted d]

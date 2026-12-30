@@ -1,0 +1,9 @@
+FULL-FPGA verifier: lw4k l=16512 l_hat=16784 ands=16000 bundles=62182
+[ok] VOLE-hash check + chall1' (pipe)
+[ok] VERIFY ACCEPT (all 1000 proofs)
+[ok] NEGATIVE control: corrupted d REJECTED
+
+=== SW-PIPELINED FULL ON-FPGA VERIFIER (lw4k) -- SAME xclbin as the prover ===
+  1000 proofs, total 956.243 ms  ->  0.956 ms/proof  (1046 verifies/s)
+  steady state = max(CH0||CH1 mode6, ge pass4+pass5), not their sum
+  [PASS -- accepts honest proofs, rejects corrupted d]

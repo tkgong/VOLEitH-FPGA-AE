@@ -1,0 +1,41 @@
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking merkle2_prove: Profiling for 28.000 s
+Benchmarking merkle2_prove: Complete (Analysis Disabled)
+

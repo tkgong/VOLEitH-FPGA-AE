@@ -1,0 +1,90 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Sat Dec 26 15:58:08 2026
+| Host         : dana336-desktop running 64-bit Ubuntu 20.04 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -cells [get_cells level0_i/ulp/ge] -file /tmp/hier_rebuilt/hier_util_ge.rpt
+| Design       : level0_wrapper
+| Device       : xcu280-fsvh2892-2L-e
+| Speed File   : -2L
+| Design State : Physopt postRoute
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++----------------------------------------+-----------------------------------------------------+----------------+--------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+|                Instance                |                        Module                       |  PR Attribute  | Total PPLOCs | Total LUTs | Logic LUTs | LUTRAMs | SRLs |   FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++----------------------------------------+-----------------------------------------------------+----------------+--------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+| ge                                     |                                            ulp_ge_0 |                |            - |     148719 |     138592 |    3134 | 6993 | 242093 |     69 |      5 |  128 |          4 |
+|   ge                                   |                                            ulp_ge_0 | Reconfigurable |            - |     148719 |     138592 |    3134 | 6993 | 242093 |     69 |      5 |  128 |          4 |
+|     (ge)                               |                                            ulp_ge_0 | Reconfigurable |            - |          0 |          0 |       0 |    0 |      0 |      0 |      0 |    0 |          0 |
+|     inst                               |                             ulp_ge_0_vliw_gate_eval | Reconfigurable |            - |     148719 |     138592 |    3134 | 6993 | 242093 |     69 |      5 |  128 |          4 |
+|       (inst)                           |                             ulp_ge_0_vliw_gate_eval | Reconfigurable |            - |          4 |          1 |       0 |    3 |    427 |      0 |      0 |    0 |          0 |
+|       control_s_axi_U                  |               ulp_ge_0_vliw_gate_eval_control_s_axi | Reconfigurable |            - |       1414 |       1414 |       0 |    0 |   1275 |      0 |      0 |    0 |          0 |
+|       gmem0_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem0_m_axi | Reconfigurable |            - |        992 |        755 |       0 |  237 |   1184 |      4 |      0 |    0 |          0 |
+|         bus_read                       |            ulp_ge_0_vliw_gate_eval_gmem0_m_axi_read | Reconfigurable |            - |        548 |        548 |       0 |    0 |    970 |      0 |      0 |    0 |          0 |
+|         load_unit                      |            ulp_ge_0_vliw_gate_eval_gmem0_m_axi_load | Reconfigurable |            - |        446 |        209 |       0 |  237 |    214 |      4 |      0 |    0 |          0 |
+|       gmem1_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem1_m_axi | Reconfigurable |            - |       1192 |       1047 |       0 |  145 |   1639 |      7 |      1 |    0 |          0 |
+|         (gmem1_m_axi_U)                |                 ulp_ge_0_vliw_gate_eval_gmem1_m_axi | Reconfigurable |            - |          1 |          0 |       0 |    1 |      0 |      0 |      0 |    0 |          0 |
+|         bus_read                       |            ulp_ge_0_vliw_gate_eval_gmem1_m_axi_read | Reconfigurable |            - |        791 |        791 |       0 |    0 |   1455 |      0 |      0 |    0 |          0 |
+|         load_unit                      |            ulp_ge_0_vliw_gate_eval_gmem1_m_axi_load | Reconfigurable |            - |        401 |        257 |       0 |  144 |    184 |      7 |      1 |    0 |          0 |
+|       gmem2_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem2_m_axi | Reconfigurable |            - |       1055 |        910 |       0 |  145 |   1639 |      7 |      1 |    0 |          0 |
+|         (gmem2_m_axi_U)                |                 ulp_ge_0_vliw_gate_eval_gmem2_m_axi | Reconfigurable |            - |          1 |          0 |       0 |    1 |      0 |      0 |      0 |    0 |          0 |
+|         bus_read                       |            ulp_ge_0_vliw_gate_eval_gmem2_m_axi_read | Reconfigurable |            - |        790 |        790 |       0 |    0 |   1455 |      0 |      0 |    0 |          0 |
+|         load_unit                      |            ulp_ge_0_vliw_gate_eval_gmem2_m_axi_load | Reconfigurable |            - |        265 |        121 |       0 |  144 |    184 |      7 |      1 |    0 |          0 |
+|       gmem3_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem3_m_axi | Reconfigurable |            - |       1046 |        902 |       0 |  144 |   1636 |      7 |      1 |    0 |          0 |
+|         bus_read                       |            ulp_ge_0_vliw_gate_eval_gmem3_m_axi_read | Reconfigurable |            - |        786 |        786 |       0 |    0 |   1455 |      0 |      0 |    0 |          0 |
+|         load_unit                      |            ulp_ge_0_vliw_gate_eval_gmem3_m_axi_load | Reconfigurable |            - |        260 |        116 |       0 |  144 |    181 |      7 |      1 |    0 |          0 |
+|       gmem4_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem4_m_axi | Reconfigurable |            - |        974 |        507 |       0 |  467 |   1371 |      8 |      0 |    0 |          0 |
+|         bus_write                      |           ulp_ge_0_vliw_gate_eval_gmem4_m_axi_write | Reconfigurable |            - |        699 |        377 |       0 |  322 |   1183 |      0 |      0 |    0 |          0 |
+|         store_unit                     |           ulp_ge_0_vliw_gate_eval_gmem4_m_axi_store | Reconfigurable |            - |        275 |        130 |       0 |  145 |    188 |      8 |      0 |    0 |          0 |
+|       gmem5_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem5_m_axi | Reconfigurable |            - |        966 |        499 |       0 |  467 |   1370 |      7 |      0 |    0 |          0 |
+|         bus_write                      |           ulp_ge_0_vliw_gate_eval_gmem5_m_axi_write | Reconfigurable |            - |        701 |        379 |       0 |  322 |   1183 |      0 |      0 |    0 |          0 |
+|         store_unit                     |           ulp_ge_0_vliw_gate_eval_gmem5_m_axi_store | Reconfigurable |            - |        265 |        120 |       0 |  145 |    187 |      7 |      0 |    0 |          0 |
+|       gmem6_m_axi_U                    |                 ulp_ge_0_vliw_gate_eval_gmem6_m_axi | Reconfigurable |            - |       1935 |       1231 |       0 |  704 |   2600 |     10 |      1 |    0 |          0 |
+|         bus_read                       |            ulp_ge_0_vliw_gate_eval_gmem6_m_axi_read | Reconfigurable |            - |        567 |        567 |       0 |    0 |   1019 |      0 |      0 |    0 |          0 |
+|         bus_write                      |           ulp_ge_0_vliw_gate_eval_gmem6_m_axi_write | Reconfigurable |            - |        700 |        378 |       0 |  322 |   1183 |      0 |      0 |    0 |          0 |
+|         load_unit                      |            ulp_ge_0_vliw_gate_eval_gmem6_m_axi_load | Reconfigurable |            - |        411 |        174 |       0 |  237 |    211 |      4 |      1 |    0 |          0 |
+|         store_unit                     |           ulp_ge_0_vliw_gate_eval_gmem6_m_axi_store | Reconfigurable |            - |        259 |        114 |       0 |  145 |    187 |      6 |      0 |    0 |          0 |
+|       grp_vge_body_fu_392              |                    ulp_ge_0_vliw_gate_eval_vge_body | Reconfigurable |            - |     139143 |     131328 |    3134 | 4681 | 228952 |     19 |      1 |  128 |          4 |
+|         (grp_vge_body_fu_392)          |                    ulp_ge_0_vliw_gate_eval_vge_body | Reconfigurable |            - |          6 |          6 |       0 |    0 |      6 |      0 |      0 |    0 |          0 |
+|         acc_mid2_U                     |             ulp_ge_0_vliw_gate_eval_fifo_w481_d16_A | Reconfigurable |            - |        297 |         21 |     276 |    0 |    502 |      0 |      0 |    0 |          0 |
+|         acc_mid_U                      |           ulp_ge_0_vliw_gate_eval_fifo_w481_d16_A_0 | Reconfigurable |            - |        301 |         25 |     276 |    0 |    509 |      0 |      0 |    0 |          0 |
+|         acc_tasks_U                    |             ulp_ge_0_vliw_gate_eval_fifo_w609_d64_A | Reconfigurable |            - |         36 |         36 |       0 |    0 |     29 |      8 |      1 |    0 |          0 |
+|         add_ln2150_loc_channel_U       |               ulp_ge_0_vliw_gate_eval_fifo_w32_d2_S | Reconfigurable |            - |         74 |         74 |       0 |    0 |     69 |      0 |      0 |    0 |          0 |
+|         bundle_stream_U                |            ulp_ge_0_vliw_gate_eval_fifo_w192_d256_A | Reconfigurable |            - |         43 |         43 |       0 |    0 |     37 |      3 |      0 |    0 |          0 |
+|         chal_stream_U                  |             ulp_ge_0_vliw_gate_eval_fifo_w128_d64_A | Reconfigurable |            - |        245 |         97 |     148 |    0 |    157 |      0 |      0 |    0 |          0 |
+|         chal_terms_U                   |           ulp_ge_0_vliw_gate_eval_fifo_w128_d64_A_1 | Reconfigurable |            - |        178 |         30 |     148 |    0 |    157 |      0 |      0 |    0 |          0 |
+|         chi_val_c_U                    |              ulp_ge_0_vliw_gate_eval_fifo_w128_d2_S | Reconfigurable |            - |        132 |        132 |       0 |    0 |    261 |      0 |      0 |    0 |          0 |
+|         d_c_U                          |               ulp_ge_0_vliw_gate_eval_fifo_w64_d4_S | Reconfigurable |            - |         29 |          5 |       0 |   24 |      5 |      0 |      0 |    0 |          0 |
+|         entry_proc_U0                  |                  ulp_ge_0_vliw_gate_eval_entry_proc | Reconfigurable |            - |          3 |          3 |       0 |    0 |      1 |      0 |      0 |    0 |          0 |
+|         exec_tasks_U                   |             ulp_ge_0_vliw_gate_eval_fifo_w562_d64_A | Reconfigurable |            - |         35 |         35 |       0 |    0 |     29 |      8 |      0 |    0 |          0 |
+|         fill_payload_U                 |              ulp_ge_0_vliw_gate_eval_fifo_w129_d8_A | Reconfigurable |            - |         95 |         19 |      76 |    0 |    146 |      0 |      0 |    0 |          0 |
+|         num_ands_c_U                   |               ulp_ge_0_vliw_gate_eval_fifo_w32_d5_S | Reconfigurable |            - |         73 |         56 |       0 |   17 |      6 |      0 |      0 |    0 |          0 |
+|         out_c_U                        |               ulp_ge_0_vliw_gate_eval_fifo_w64_d7_S | Reconfigurable |            - |         32 |          8 |       0 |   24 |      6 |      0 |      0 |    0 |          0 |
+|         pass_c_U                       |             ulp_ge_0_vliw_gate_eval_fifo_w32_d5_S_2 | Reconfigurable |            - |         57 |         41 |       0 |   16 |      6 |      0 |      0 |    0 |          0 |
+|         spill_str_U                    |             ulp_ge_0_vliw_gate_eval_fifo_w152_d16_A | Reconfigurable |            - |        254 |        166 |      88 |    0 |    173 |      0 |      0 |    0 |          0 |
+|         start_for_vge_acc_stage1_U0_U  | ulp_ge_0_vliw_gate_eval_start_for_vge_acc_stage1_U0 | Reconfigurable |            - |          5 |          5 |       0 |    0 |      4 |      0 |      0 |    0 |          0 |
+|         start_for_vge_acc_stage2_U0_U  | ulp_ge_0_vliw_gate_eval_start_for_vge_acc_stage2_U0 | Reconfigurable |            - |          8 |          8 |       0 |    0 |      6 |      0 |      0 |    0 |          0 |
+|         start_for_vge_execute_U0_U     |    ulp_ge_0_vliw_gate_eval_start_for_vge_execute_U0 | Reconfigurable |            - |          4 |          4 |       0 |    0 |      5 |      0 |      0 |    0 |          0 |
+|         terms_c_U                      |               ulp_ge_0_vliw_gate_eval_fifo_w64_d6_S | Reconfigurable |            - |         35 |         11 |       0 |   24 |      6 |      0 |      0 |    0 |          0 |
+|         verify_val_c_U                 |                ulp_ge_0_vliw_gate_eval_fifo_w1_d2_S | Reconfigurable |            - |          7 |          7 |       0 |    0 |      7 |      0 |      0 |    0 |          0 |
+|         vge_acc_stage1_U0              |              ulp_ge_0_vliw_gate_eval_vge_acc_stage1 | Reconfigurable |            - |       8082 |       7485 |       0 |  597 |   2059 |      0 |      0 |    0 |          0 |
+|         vge_acc_stage2_U0              |              ulp_ge_0_vliw_gate_eval_vge_acc_stage2 | Reconfigurable |            - |      14227 |      13866 |       0 |  361 |   3564 |      0 |      0 |    0 |          0 |
+|         vge_attach_U0                  |                  ulp_ge_0_vliw_gate_eval_vge_attach | Reconfigurable |            - |      76677 |      75167 |       0 | 1510 | 207452 |      0 |      0 |    0 |          4 |
+|         vge_body_Block_entry14_proc_U0 | ulp_ge_0_vliw_gate_eval_vge_body_Block_entry14_proc | Reconfigurable |            - |         35 |         35 |       0 |    0 |     33 |      0 |      0 |    0 |          0 |
+|         vge_execute_U0                 |                 ulp_ge_0_vliw_gate_eval_vge_execute | Reconfigurable |            - |      28171 |      24200 |    2048 | 1923 |   9485 |      0 |      0 |   64 |          0 |
+|         vge_fetch_bundles_U0           |           ulp_ge_0_vliw_gate_eval_vge_fetch_bundles | Reconfigurable |            - |        121 |        121 |       0 |    0 |    142 |      0 |      0 |    0 |          0 |
+|         vge_gen_challenges_U0          |          ulp_ge_0_vliw_gate_eval_vge_gen_challenges | Reconfigurable |            - |       7728 |       7493 |      74 |  161 |   2098 |      0 |      0 |    0 |          0 |
+|         vge_terms_U0                   |                   ulp_ge_0_vliw_gate_eval_vge_terms | Reconfigurable |            - |       2181 |       2157 |       0 |   24 |   1992 |      0 |      0 |   64 |          0 |
++----------------------------------------+-----------------------------------------------------+----------------+--------------+------------+------------+---------+------+--------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

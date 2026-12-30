@@ -1,0 +1,120 @@
+# Validation rebuild of the bitstream with fpga/build/build_bitstream.sh on the reference machine
+# (check hls link package report, then table4 test). 2026-12-26/27.
+
+2026-12-26 21:16:50  check start
+2026-12-26 21:16:52  check done   0h00m02s
+2026-12-26 21:16:52  hls start
+2026-12-26 21:20:55  hls done   0h04m03s
+2026-12-26 21:20:55  link start
+2026-12-27 02:18:52  link done   4h57m57s
+2026-12-27 02:18:52  package start
+2026-12-27 02:18:58  package done   0h00m06s
+2026-12-27 02:18:58  report start
+2026-12-27 02:18:58  report done   0h00m00s
+2026-12-27 02:23:23  table4 start
+2026-12-27 02:36:16  table4 done   0h12m53s
+2026-12-27 02:36:16  test start
+2026-12-27 02:36:39  test done   0h00m23s
+
+INFO: [v++ 60-791] Total elapsed time: 0h 2m 18s
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 42s
+[22:07:26] Finished 2nd of 6 tasks (FPGA linking synthesized kernels to platform). Elapsed time: 00h 46m 01s 
+[22:14:31] Finished 3rd of 6 tasks (FPGA logic optimization). Elapsed time: 00h 07m 04s 
+[23:53:43] Finished 4th of 6 tasks (FPGA logic placement). Elapsed time: 01h 39m 12s 
+[01:21:30] Finished 5th of 6 tasks (FPGA routing). Elapsed time: 01h 27m 46s 
+[02:17:32] Finished 6th of 6 tasks (FPGA bitstream generation). Elapsed time: 00h 56m 02s 
+INFO: [v++ 60-791] Total elapsed time: 4h 57m 55s
+
+[ok] commit_hash_half: HLS synthesis report identical to the one of the shipped build
+[ok] vliw_gate_eval: HLS synthesis report identical to the one of the shipped build
+
+---- clocks                              this build                             shipped build
+  kernel clock (CH0, CH1, ge)         130.0 MHz  WNS +0.037 ns     0 failing       130.0 MHz  WNS +0.037 ns     0 failing
+  hbm_aclk as constrained             450.0 MHz  WNS -0.252 ns   636 failing       450.0 MHz  WNS -0.252 ns   636 failing
+  hbm_aclk written to the xclbin     404 MHz                                   404 MHz
+[ok] the kernel clock meets timing at 130 MHz
+     hbm_aclk misses its 450 MHz constraint; this clock is scalable, v++ lowered it to 404 MHz (shipped build: 404 MHz)
+
+---- utilization (post-route)            this build                            shipped build                 difference
+                             LUT         FF    BRAM  URAM         LUT         FF    BRAM  URAM       LUT      FF
+  CH0                    215,625    276,572     544    70     215,625    276,572     544    70    +0.00%  +0.00%
+  CH1                    215,565    276,590     544    70     215,565    276,590     544    70    +0.00%  +0.00%
+  ge                     148,719    242,093      71   128     148,719    242,093      71   128    +0.00%  +0.00%
+  device (with shell)    732,867  1,056,345   1,360   268     732,867  1,056,345   1,360   268    +0.00%  +0.00%
+[ok] utilization identical to the shipped build
+
+---- Table 4 from the new build (/home/dana336/Desktop/VOLE-ocity-AE/fpga/build/work/reports)
+                                               LUT         FF    BRAM  URAM     CLB
+compute units (user logic only)
+  CH0 on SLR1  (commit_hash_half)          215,625    276,572     544    70        
+  CH1 on SLR2  (commit_hash_half)          215,565    276,590     544    70        
+  ge  on SLR0  (vliw_gate_eval)            148,719    242,093      71   128        
+full design, shell included
+  SLR0   (LUT 45.5%  FF 38.9%  BRAM 20.7%  URAM 40.0%)   199,940    341,608     139   128   85.1%
+  SLR1   (LUT 65.5%  FF 44.1%  BRAM 93.2%  URAM 21.9%)   282,795    381,007   626.5    70   95.7%
+  SLR2   (LUT 57.9%  FF 38.6%  BRAM 88.5%  URAM 21.9%)   250,132    333,730   594.5    70   90.9%
+  Total  (LUT 56.2%  FF 40.5%  BRAM 67.5%  URAM 27.9%)   732,867  1,056,345    1360   268        
+(block rows: run the table4 stage)
+
+                                               LUT         FF    BRAM  URAM     CLB
+compute units (user logic only)
+  CH0 on SLR1  (commit_hash_half)          215,625    276,572     544    70        
+  CH1 on SLR2  (commit_hash_half)          215,565    276,590     544    70        
+  ge  on SLR0  (vliw_gate_eval)            148,719    242,093      71   128        
+full design, shell included
+  SLR0   (LUT 45.5%  FF 38.9%  BRAM 20.7%  URAM 40.0%)   199,940    341,608     139   128   85.1%
+  SLR1   (LUT 65.5%  FF 44.1%  BRAM 93.2%  URAM 21.9%)   282,795    381,007   626.5    70   95.7%
+  SLR2   (LUT 57.9%  FF 38.6%  BRAM 88.5%  URAM 21.9%)   250,132    333,730   594.5    70   90.9%
+  Total  (LUT 56.2%  FF 40.5%  BRAM 67.5%  URAM 27.9%)   732,867  1,056,345    1360   268        
+
+blocks inside each compute unit (share of the SLR's sites)
+  CH0 SLR1 Keccak        146,786 (34.0%)   219,307 (25.4%)     0 ( 0.0%)    0 ( 0.0%)
+  CH0 SLR1 AES            16,109 ( 3.7%)     1,644 ( 0.2%)   480 (71.4%)    0 ( 0.0%)
+  CH0 SLR1 Arithmetic      5,023 ( 1.2%)     3,232 ( 0.4%)     0 ( 0.0%)    0 ( 0.0%)
+  CH0 SLR1 Other          47,707 (11.0%)    52,389 ( 6.1%)    64 ( 9.5%)   70 (21.9%)
+  CH0 SLR1 Total         215,625 (49.9%)   276,572 (32.0%)   544 (81.0%)   70 (21.9%)
+  CH1 SLR2 Keccak        146,808 (34.0%)   219,328 (25.4%)     0 ( 0.0%)    0 ( 0.0%)
+  CH1 SLR2 AES            16,093 ( 3.7%)     1,644 ( 0.2%)   480 (71.4%)    0 ( 0.0%)
+  CH1 SLR2 Arithmetic      5,024 ( 1.2%)     3,231 ( 0.4%)     0 ( 0.0%)    0 ( 0.0%)
+  CH1 SLR2 Other          47,640 (11.0%)    52,387 ( 6.1%)    64 ( 9.5%)   70 (21.9%)
+  CH1 SLR2 Total         215,565 (49.9%)   276,590 (32.0%)   544 (81.0%)   70 (21.9%)
+  ge  SLR0 Arithmetic    106,714 (24.3%)   215,173 (24.5%)     0 ( 0.0%)    0 ( 0.0%)
+  ge  SLR0 GateEval       30,352 ( 6.9%)    11,477 ( 1.3%)     0 ( 0.0%)  128 (40.0%)
+  ge  SLR0 Other          11,653 ( 2.7%)    15,443 ( 1.8%)    71 (10.6%)    0 ( 0.0%)
+  ge  SLR0 Total         148,719 (33.8%)   242,093 (27.5%)    71 (10.6%)  128 (40.0%)
+  (Keccak = SHAKE engines and the leaf sweep; AES = the twelve fixed-key AES units; Arithmetic = GF(2^128) multipliers,
+   in ge the attach/accumulate/challenge stages; GateEval = execute stage and term store; Other = control, buffers, AXI)
+
+== 1. environment
+[ok] XRT: 2.16.204
+[ok] Alveo U280 at 0000:01:00.1: xilinx_u280_gen3x16_xdma_base_1
+[ok] bitstream ee1fd7a42902… (78M)
+[ok] cargo 1.95.0-nightly (efcd9f586 2026-01-23)
+[ok] password-less sudo (governor switch, RAPL for E2)
+     cpufreq governor now: ondemand   CPU: Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+== 2. hosts
+[ok] host binaries present
+== 3. host protocol code against the CPU prover's dumps (no FPGA)
+[ok] pt_test sha256: ALL OK (11 checks)
+governor: performance   Sun 27 Dec 2026 02:36:17 AM EST
+== 4. board: SHA-256, complete protocol
+[ok] single proof: latency 2.174 ms, bit-exact vs CPU prover
+[ok] pipelined prover: 1.087 ms/proof (paper: 1.07), 500 proofs bit-exact
+[ok] pipelined verifier: 1.176 ms/proof (paper: 1.18), accepts honest, rejects corrupted
+== 5. CPU baseline: SHA-256 prove (criterion; first run compiles the workspace)
+[ok] CPU sha256_prove: 7.0323 ms (paper: 7.06)
+governor restored: ondemand
+
+===== summary =====
+OK    XRT: 2.16.204
+OK    Alveo U280 at 0000:01:00.1: xilinx_u280_gen3x16_xdma_base_1
+OK    bitstream ee1fd7a42902… (78M)
+OK    cargo 1.95.0-nightly (efcd9f586 2026-01-23)
+OK    password-less sudo (governor switch, RAPL for E2)
+OK    host binaries present
+OK    pt_test sha256: ALL OK (11 checks)
+OK    single proof: latency 2.174 ms, bit-exact vs CPU prover
+OK    pipelined prover: 1.087 ms/proof (paper: 1.07), 500 proofs bit-exact
+OK    pipelined verifier: 1.176 ms/proof (paper: 1.18), accepts honest, rejects corrupted
+OK    CPU sha256_prove: 7.0323 ms (paper: 7.06)
+kick-the-tires: all OK

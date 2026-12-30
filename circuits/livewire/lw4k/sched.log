@@ -1,0 +1,7 @@
+bundles               = 62182
+ipc                   = 1.029
+peak_bank_depth       = [131, 128, 128, 2048] -> hw 2048
+  verify              = PASS (16000 AND outputs match)
+held                  = peak_values_held=2515  peak_parked_in_hbm=81  spills=567 fills=567
+occupancy             = peak_simultaneous_total=2435  per_bank_occupied_peak=[131, 128, 128, 2048]
+compile_s              = 2.01

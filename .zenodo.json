@@ -1,0 +1,15 @@
+{
+  "title": "VOLE-ocity: Speeding Up VOLE-in-the-Head Zero-Knowledge Proofs through HW-SW Co-design (artifact)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {"name": "Gong, Tengkai", "affiliation": "Northeastern University"},
+    {"name": "Sheybani, Nojan", "affiliation": "UC San Diego"},
+    {"name": "Xu, Xiaolin", "affiliation": "Northeastern University"},
+    {"name": "Koushanfar, Farinaz", "affiliation": "UC San Diego"}
+  ],
+  "keywords": ["zero-knowledge proofs", "VOLE-in-the-Head", "FPGA", "hardware acceleration", "Boolean circuits", "artifact evaluation"],
+  "description": "<p>Artifact of the ASPLOS '27 paper <em>VOLE-ocity: Speeding Up VOLE-in-the-Head Zero-Knowledge Proofs through HW-SW Co-design</em>.</p><p>It contains everything needed to reproduce the FPGA results of the paper on an AMD Alveo U280: the bitstream, the HLS kernel sources and the scripted flow that rebuilds the bitstream, the XRT hosts, the circuit compiler that turns a SIEVE IR Boolean circuit into a VLIW schedule, the CPU baseline (the schmivitz VOLEitH prover and verifier of the swanky library), all evaluated circuits with their test vectors, one script per experiment, and the authors' reference results.</p><p>Start with <code>README.md</code>; <code>./kick_the_tires.sh</code> takes a few minutes and <code>./run_all.sh</code> about one hour. Running the experiments needs an Alveo U280 with the <code>xilinx_u280_gen3x16_xdma_base_1</code> shell and XRT 2.16; rebuilding the bitstream (optional, 5 hours) needs Vitis 2023.2.</p><p>The artifact's own files are released under the MIT License. Third-party material (two files of the Vitis Security Library under Apache-2.0, the swanky workspace under MIT) is listed in <code>THIRD_PARTY_NOTICES.md</code>.</p>"
+}

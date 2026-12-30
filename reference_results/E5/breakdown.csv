@@ -1,0 +1,19 @@
+role,component,ms,share_percent
+Prover,GGM + VOLE convert,0.729,30.8
+Prover,VOLEHash,0.347,14.6
+Prover,GateEval,0.897,37.9
+Prover,Host Fiat-Shamir,0.284,12.0
+Prover,PCIe/XRT,0.112,4.7
+Prover,serialized total,2.369,100.0
+Prover,single-proof latency (stages overlapped),1.983,
+Prover,of which witness extension + seed (host),0.251,
+Prover,"of which masks (host, under pass 2)",0.049,
+Prover,of which chall3 + opening (host),0.016,
+Prover,GGM + Convert as ONE kernel call (as run),0.660,
+Verifier,GGM rec. + VOLE convert,0.668,30.1
+Verifier,VOLEHash,0.354,16.0
+Verifier,GateEval,0.856,38.6
+Verifier,Host Fiat-Shamir,0.330,14.9
+Verifier,PCIe/XRT,0.009,0.4
+Verifier,serialized total,2.217,100.0
+Verifier,single-proof latency (stages overlapped),2.200,

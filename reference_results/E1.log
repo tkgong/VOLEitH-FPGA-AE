@@ -1,0 +1,71 @@
+governor: performance   Mon 28 Dec 2026 09:29:38 PM EST
+CPU baseline: 18 benchmarks, about 9 minutes; one line per benchmark, 10 to 60 s apart
+aes256_prove_interp     time:   [4.2596 ms 4.2784 ms 4.2972 ms]
+aes256_verify_interp    time:   [3.9900 ms 4.0002 ms 4.0104 ms]
+sha256_prove            time:   [7.0757 ms 7.1049 ms 7.1335 ms]
+sha256_verify           time:   [6.5768 ms 6.6004 ms 6.6239 ms]
+sha3_prove              time:   [10.821 ms 10.881 ms 10.940 ms]
+sha3_verify             time:   [9.9110 ms 9.9423 ms 9.9728 ms]
+merkle2_prove           time:   [11.961 ms 12.022 ms 12.082 ms]
+merkle2_verify          time:   [11.249 ms 11.297 ms 11.345 ms]
+spillhell_prove         time:   [5.2606 ms 5.2811 ms 5.3019 ms]
+spillhell_verify        time:   [5.0907 ms 5.1104 ms 5.1298 ms]
+depth4_merkle_prove     time:   [20.704 ms 20.833 ms 20.961 ms]
+depth4_merkle_verify    time:   [19.939 ms 20.017 ms 20.094 ms]
+depth8_merkle_prove     time:   [44.515 ms 44.740 ms 44.973 ms]
+depth8_merkle_verify    time:   [37.293 ms 37.478 ms 37.667 ms]
+depth16_merkle_prove    time:   [83.232 ms 83.609 ms 84.006 ms]
+depth16_merkle_verify   time:   [78.473 ms 78.736 ms 79.021 ms]
+depth32_merkle_prove    time:   [164.68 ms 165.28 ms 165.89 ms]
+depth32_merkle_verify   time:   [157.21 ms 157.70 ms 158.20 ms]
+FPGA: 18 pipelined runs, 2 time(s), about 1.5 minutes per pass; one line per run
+FPGA paper/aes256 P1 0.774 PASS
+FPGA paper/aes256 V1 0.750 PASS
+FPGA paper/spillhell P1 1.071 PASS
+FPGA paper/spillhell V1 1.209 PASS
+FPGA paper/sha256 P1 1.059 PASS
+FPGA paper/sha256 V1 1.160 PASS
+FPGA paper/sha3 P1 1.577 PASS
+FPGA paper/sha3 V1 1.786 PASS
+FPGA paper/merkle2 P1 1.748 PASS
+FPGA paper/merkle2 V1 1.988 PASS
+FPGA depth/merkle4 P1 3.338 PASS
+FPGA depth/merkle4 V1 3.852 PASS
+FPGA depth/merkle8 P1 6.774 PASS
+FPGA depth/merkle8 V1 7.586 PASS
+FPGA depth/merkle16 P1 13.011 PASS
+FPGA depth/merkle16 V1 14.938 PASS
+FPGA depth/merkle32 P1 25.860 PASS
+FPGA depth/merkle32 V1 29.534 PASS
+FPGA paper/aes256 P2 0.769 PASS
+FPGA paper/aes256 V2 0.747 PASS
+FPGA paper/spillhell P2 1.073 PASS
+FPGA paper/spillhell V2 1.224 PASS
+FPGA paper/sha256 P2 1.062 PASS
+FPGA paper/sha256 V2 1.173 PASS
+FPGA paper/sha3 P2 1.566 PASS
+FPGA paper/sha3 V2 1.791 PASS
+FPGA paper/merkle2 P2 1.744 PASS
+FPGA paper/merkle2 V2 1.989 PASS
+FPGA depth/merkle4 P2 3.351 PASS
+FPGA depth/merkle4 V2 3.765 PASS
+FPGA depth/merkle8 P2 6.701 PASS
+FPGA depth/merkle8 V2 7.654 PASS
+FPGA depth/merkle16 P2 12.956 PASS
+FPGA depth/merkle16 V2 14.907 PASS
+FPGA depth/merkle32 P2 25.859 PASS
+FPGA depth/merkle32 V2 29.642 PASS
+governor restored: ondemand
+                               | PROVE   cpu ms   fpga ms  speedup (paper, dev) | VERIFY  cpu ms   fpga ms  speedup (paper, dev)
+AES-256                        |    4.278     0.772    5.55x ( 5.5x,  +0.1%)       |    4.000     0.748    5.34x ( 5.4x,  -0.4%)      
+Synthetic C                    |    5.281     1.072    4.93x ( 4.9x,  +1.2%)       |    5.110     1.216    4.20x ( 4.3x,  -2.2%)      
+SHA-256                        |    7.105     1.060    6.70x ( 6.6x,  +1.8%)       |    6.600     1.167    5.66x ( 5.7x,  -0.5%)      
+Keccak-f                       |   10.881     1.571    6.92x ( 6.7x,  +3.7%)       |    9.942     1.788    5.56x ( 5.5x,  +1.7%)      
+Merkle 2                       |   12.022     1.746    6.89x ( 6.5x,  +5.4%)       |   11.297     1.989    5.68x ( 5.7x,  +0.0%)      
+Merkle 4                       |   20.833     3.345    6.23x ( 6.0x,  +3.5%)       |   20.017     3.808    5.26x ( 5.2x,  +0.3%)      
+Merkle 8                       |   44.740     6.737    6.64x ( 6.7x,  -0.8%)       |   37.478     7.620    4.92x ( 5.1x,  -2.8%)      
+Merkle 16                      |   83.609    12.983    6.44x ( 6.3x,  +1.7%)       |   78.736    14.922    5.28x ( 5.4x,  -3.0%)      
+Merkle 32                      |  165.280    25.860    6.39x ( 6.1x,  +5.3%)       |  157.700    29.588    5.33x ( 5.3x,  +1.3%)      
+
+wrote results/E1/fig7.csv
+largest deviation of a speedup from the paper's: 5.4%  (expected: within 10%; run-to-run variation is 1-5%)

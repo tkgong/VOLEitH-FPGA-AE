@@ -1,0 +1,81 @@
+kernel clock 130 MHz (fpga/build/link_prover.cfg; met after routing, fpga/reports/timing_summary_final.rpt)
+FPGA time of a stage = cycles of the RTL co-simulation / clock frequency
+
+==== PROVER ====
+per stage: co-simulation against the board (one proof at a time, time around the kernel launch)
+circuit      stage       cycles   est. ms  board ms board - est.
+AES-256      ggm          28651     0.220     0.291    +0.071 ms
+AES-256      conv         20180     0.155     0.232    +0.077 ms
+AES-256      hash         21687     0.167     0.233    +0.066 ms
+AES-256      pass1        30720     0.236     0.251    +0.015 ms
+AES-256      pass2         9211     0.071     0.121    +0.050 ms
+Synthetic C  ggm          28690     0.221     0.291    +0.070 ms
+Synthetic C  conv         33236     0.256     0.335    +0.079 ms
+Synthetic C  hash         29193     0.225     0.291    +0.066 ms
+Synthetic C  pass1       156780     1.206     1.020    -0.186 ms
+Synthetic C  pass2        16371     0.126     0.179    +0.053 ms
+SHA-256      ggm          28663     0.220     0.291    +0.071 ms
+SHA-256      conv         46277     0.356     0.442    +0.086 ms
+SHA-256      hash         36321     0.279     0.349    +0.070 ms
+SHA-256      pass1        90380     0.695     0.664    -0.031 ms
+SHA-256      pass2        22951     0.177     0.206    +0.029 ms
+Keccak-f     ggm          28690     0.221     0.291    +0.070 ms
+Keccak-f     conv         76652     0.590     0.716    +0.126 ms
+Keccak-f     hash         59865     0.461     0.548    +0.088 ms
+Keccak-f     pass1       122180     0.940     0.881    -0.059 ms
+Keccak-f     pass2        38771     0.298     0.330    +0.032 ms
+Merkle 2     ggm          28663     0.220     0.292    +0.072 ms
+Merkle 2     conv         88775     0.683     0.807    +0.124 ms
+Merkle 2     hash         67695     0.521     0.616    +0.095 ms
+Merkle 2     pass1       175620     1.351     1.248    -0.103 ms
+Merkle 2     pass2        46026     0.354     0.389    +0.035 ms
+launch overhead of each stage (XRT, PCIe) = board - estimate on sha256: ggm +0.071 ms, conv +0.086 ms, hash +0.070 ms, pass1 -0.031 ms, pass2 +0.029 ms
+
+pipelined period per proof
+circuit      kernels only    error   estimate    error  board ms   speedup over the CPU: estimate (measured)
+AES-256             0.542   -29.7%      0.769    -0.4%     0.772   5.6x (5.5x)
+Synthetic C         1.332   +24.2%      1.346   +25.6%     1.072   3.9x (4.9x)
+SHA-256             0.872   -17.8%      1.082    +2.1%     1.060   6.6x (6.7x)
+Keccak-f            1.271   -19.1%      1.530    -2.6%     1.571   7.1x (6.9x)
+Merkle 2            1.705    -2.3%      1.719    -1.5%     1.746   7.0x (6.9x)
+error against the board over 5 circuits: kernels only -29.7% to +24.2%; estimate -2.6% to +25.6%
+
+==== VERIFIER ====
+per stage: co-simulation against the board (one verification at a time, time around the kernel launch)
+circuit      stage       cycles   est. ms  board ms board - est.
+AES-256      mode6        49080     0.378     0.468    +0.090 ms
+AES-256      hash         21687     0.167     0.235    +0.068 ms
+AES-256      pass4        30720     0.236     0.231    -0.005 ms
+AES-256      pass5        11706     0.090     0.100    +0.010 ms
+Synthetic C  mode6        62281     0.479     0.580    +0.101 ms
+Synthetic C  hash         29193     0.225     0.298    +0.073 ms
+Synthetic C  pass4       156780     1.206     0.901    -0.305 ms
+Synthetic C  pass5        19326     0.149     0.158    +0.009 ms
+SHA-256      mode6        75459     0.580     0.679    +0.099 ms
+SHA-256      hash         36321     0.279     0.357    +0.078 ms
+SHA-256      pass4        90380     0.695     0.650    -0.045 ms
+SHA-256      pass5        27966     0.215     0.210    -0.005 ms
+Keccak-f     mode6       113124     0.870     1.035    +0.165 ms
+Keccak-f     hash         59865     0.461     0.551    +0.091 ms
+Keccak-f     pass4       122180     0.940     0.855    -0.085 ms
+Keccak-f     pass5        49106     0.378     0.330    -0.048 ms
+Merkle 2     mode6       125382     0.964     1.103    +0.139 ms
+Merkle 2     hash         67695     0.521     0.615    +0.094 ms
+Merkle 2     pass4       175620     1.351     1.252    -0.099 ms
+Merkle 2     pass5        46026     0.354     0.392    +0.038 ms
+launch overhead of each stage (XRT, PCIe) = board - estimate on sha256: mode6 +0.099 ms, hash +0.078 ms, pass4 -0.045 ms, pass5 -0.005 ms
+
+pipelined period per verification
+circuit      kernels only    error   estimate    error  board ms   speedup over the CPU: estimate (measured)
+AES-256             0.544   -27.2%      0.775    +3.5%     0.748   5.2x (5.3x)
+Synthetic C         1.355   +11.4%      1.456   +19.8%     1.216   3.5x (4.2x)
+SHA-256             0.910   -22.0%      1.183    +1.4%     1.167   5.6x (5.7x)
+Keccak-f            1.331   -25.6%      1.750    -2.1%     1.788   5.7x (5.6x)
+Merkle 2            1.705   -14.3%      1.939    -2.5%     1.989   5.8x (5.7x)
+error against the board over 5 circuits: kernels only -27.2% to +11.4%; estimate -2.5% to +19.8%
+
+kernels only = occupancy of the busiest compute units per proof: the larger of the commit units
+               (prover: Convert + GGM + VOLEHash; verifier: reconstruction + VOLEHash) and GateEval (both passes)
+estimate     = the main loop of the pipelined host (fpga/host/host_*_pipe_full.cpp) replayed with the
+               co-simulated kernel times, the host steps and the launch overheads above
+CPU times, board times and host steps: reference_results/ (the evaluation machine)

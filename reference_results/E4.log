@@ -1,0 +1,67 @@
+governor: performance   Mon 28 Dec 2026 09:38:13 PM EST
+4 runs per circuit, about 1 minute per circuit; each line is completed when its run ends (up to 20 s)
+##### aes256
+  rand  : AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  alt   : AB: witnesses=2 order=alt fault=0 | proofs whose predecessor had a different witness: 1999 | MISMATCHING PROOFS: 0 of 2000
+  fault1: AB: witnesses=4 order=rand fault=1 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+  fault2: AB: witnesses=4 order=rand fault=2 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+##### sha256
+  rand  : AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  alt   : AB: witnesses=2 order=alt fault=0 | proofs whose predecessor had a different witness: 1999 | MISMATCHING PROOFS: 0 of 2000
+  fault1: AB: witnesses=4 order=rand fault=1 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+  fault2: AB: witnesses=4 order=rand fault=2 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+##### merkle2
+  rand  : AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  alt   : AB: witnesses=2 order=alt fault=0 | proofs whose predecessor had a different witness: 1999 | MISMATCHING PROOFS: 0 of 2000
+  fault1: AB: witnesses=4 order=rand fault=1 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+  fault2: AB: witnesses=4 order=rand fault=2 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+##### lw8k
+  rand  : AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  alt   : AB: witnesses=2 order=alt fault=0 | proofs whose predecessor had a different witness: 1999 | MISMATCHING PROOFS: 0 of 2000
+  fault1: AB: witnesses=4 order=rand fault=1 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+  fault2: AB: witnesses=4 order=rand fault=2 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+governor restored: ondemand
+== aes256
+  rand  :    0 mismatching of 4000 proofs (3028 had a predecessor with a different witness) -- expected 0 -> OK
+  alt   :    0 mismatching of 2000 proofs (1999 had a predecessor with a different witness) -- expected 0 -> OK
+  fault1:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  fault2:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  timing: 3949 iterations, 3943 kept (0.15% above median+10% dropped)
+    by witness of proof i   : w0 0.7386 ms (n=955)  w1 0.7384 ms (n=952)  w2 0.7389 ms (n=986)  w3 0.7390 ms (n=1050)
+       largest pairwise difference: w1 vs w3 = -0.62 us (95% CI +-0.65 us, |t| = 1.86) -> not significant
+    by witness of proof i+1 : w0 0.7390 ms (n=955)  w1 0.7384 ms (n=953)  w2 0.7389 ms (n=984)  w3 0.7387 ms (n=1051)
+       largest pairwise difference: w0 vs w1 = +0.63 us (95% CI +-0.67 us, |t| = 1.85) -> not significant
+== sha256
+  rand  :    0 mismatching of 4000 proofs (3028 had a predecessor with a different witness) -- expected 0 -> OK
+  alt   :    0 mismatching of 2000 proofs (1999 had a predecessor with a different witness) -- expected 0 -> OK
+  fault1:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  fault2:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  timing: 3949 iterations, 3946 kept (0.08% above median+10% dropped)
+    by witness of proof i   : w0 1.0509 ms (n=955)  w1 1.0511 ms (n=955)  w2 1.0507 ms (n=984)  w3 1.0510 ms (n=1052)
+       largest pairwise difference: w1 vs w2 = +0.41 us (95% CI +-0.74 us, |t| = 1.10) -> not significant
+    by witness of proof i+1 : w0 1.0514 ms (n=954)  w1 1.0506 ms (n=955)  w2 1.0505 ms (n=985)  w3 1.0512 ms (n=1052)
+       largest pairwise difference: w0 vs w1 = +0.88 us (95% CI +-0.71 us, |t| = 2.42) -> not significant
+== merkle2
+  rand  :    0 mismatching of 4000 proofs (3028 had a predecessor with a different witness) -- expected 0 -> OK
+  alt   :    0 mismatching of 2000 proofs (1999 had a predecessor with a different witness) -- expected 0 -> OK
+  fault1:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  fault2:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  timing: 3949 iterations, 3947 kept (0.05% above median+10% dropped)
+    by witness of proof i   : w0 1.7462 ms (n=955)  w1 1.7460 ms (n=955)  w2 1.7467 ms (n=986)  w3 1.7476 ms (n=1051)
+       largest pairwise difference: w1 vs w3 = -1.63 us (95% CI +-1.78 us, |t| = 1.80) -> not significant
+    by witness of proof i+1 : w0 1.7461 ms (n=955)  w1 1.7462 ms (n=955)  w2 1.7473 ms (n=986)  w3 1.7471 ms (n=1051)
+       largest pairwise difference: w0 vs w2 = -1.25 us (95% CI +-1.80 us, |t| = 1.36) -> not significant
+== lw8k
+  rand  :    0 mismatching of 4000 proofs (3028 had a predecessor with a different witness) -- expected 0 -> OK
+  alt   :    0 mismatching of 2000 proofs (1999 had a predecessor with a different witness) -- expected 0 -> OK
+  fault1:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  fault2:  315 mismatching of  400 proofs (315 had a predecessor with a different witness) -- expected 315 = every proof whose predecessor had a different witness, no other -> OK
+  timing: 3949 iterations, 3945 kept (0.10% above median+10% dropped)
+    by witness of proof i   : w0 0.9707 ms (n=955)  w1 0.9710 ms (n=954)  w2 0.9709 ms (n=983)  w3 0.9711 ms (n=1053)
+       largest pairwise difference: w0 vs w3 = -0.37 us (95% CI +-0.46 us, |t| = 1.57) -> not significant
+    by witness of proof i+1 : w0 0.9709 ms (n=954)  w1 0.9710 ms (n=955)  w2 0.9708 ms (n=986)  w3 0.9709 ms (n=1050)
+       largest pairwise difference: w1 vs w2 = +0.14 us (95% CI +-0.49 us, |t| = 0.57) -> not significant
+
+isolation verdict: all runs as expected
+timing: the paper's run showed pairwise differences of at most 1.76 +- 1.66 us on periods of 0.75-1.75 ms; with 24 comparisons per
+circuit set, one |t| above 2 is expected by chance.  This is a wall-clock test on a general-purpose host, not a cycle-exact one.

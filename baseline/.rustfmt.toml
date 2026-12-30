@@ -1,0 +1,6 @@
+newline_style = "Unix"
+reorder_modules = true
+
+# See #368.
+# imports_granularity = "Crate"
+# imports_layout = "HorizontalVertical"

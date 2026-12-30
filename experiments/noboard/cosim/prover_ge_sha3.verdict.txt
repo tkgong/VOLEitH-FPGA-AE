@@ -1,0 +1,20 @@
+[ok] FS root/iv == swanky (self-hosted)
+[ok] u == swanky dump
+[ok] FS chall1 == swanky (self-hosted)
+[ok] u_tilda == swanky (DERIVED chall1)
+[ok] h_V == swanky
+[ok] d == wbits^u (ge pass1)
+[ok] FS chi == swanky (self-hosted)
+[ok] a0_tilde == swanky (DERIVED chi)
+[ok] a1_tilde == swanky (DERIVED chi)
+[PASS] PROVER host-model end-to-end (sha3): real FS, all outputs == swanky
+[ok] FS root/iv == swanky (self-hosted)
+[ok] u == swanky dump
+[ok] FS chall1 == swanky (self-hosted)
+[ok] u_tilda == swanky (DERIVED chall1)
+[ok] h_V == swanky
+[ok] d == wbits^u (ge pass1)
+[ok] FS chi == swanky (self-hosted)
+[ok] a0_tilde == swanky (DERIVED chi)
+[ok] a1_tilde == swanky (DERIVED chi)
+[PASS] PROVER host-model end-to-end (sha3): real FS, all outputs == swanky

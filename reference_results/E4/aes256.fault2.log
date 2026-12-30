@@ -1,0 +1,9 @@
+[FAIL] proof 1 (witness 0 after 1): a0/a1/chall1/chi mismatch
+[FAIL] proof 3 (witness 1 after 0): a0/a1/chall1/chi mismatch
+[FAIL] proof 4 (witness 3 after 1): a0/a1/chall1/chi mismatch
+[FAIL] proof 5 (witness 2 after 3): a0/a1/chall1/chi mismatch
+=== SOFTWARE-PIPELINED self-hosted prover (aes256_w0): 400 proofs ===
+  total 297.686 ms  ->  0.744 ms/proof  (1344 proofs/s)
+  AB: witnesses=4 order=rand fault=2 | proofs whose predecessor had a different witness: 315 | MISMATCHING PROOFS: 315 of 400
+  (single-proof latency: ./host_prover <xclbin> 20 aes256_w0)
+  [FAIL]

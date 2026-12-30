@@ -1,0 +1,164 @@
+% SPDX-License-Identifier: MIT
+% Copyright (c) 2026 The VOLE-ocity Authors
+\appendix
+\section{Artifact Appendix}
+\textbf{Note.}
+This paper is currently undergoing major revision. While some sections of the manuscript remain subject to change, we have made every effort to ensure that the experimental results submitted for artifact evaluation are finalized, consistent with the accompanying artifact, and reproducible. Subsequent revisions to the manuscript are not expected to affect the results covered by this artifact evaluation.
+\subsection{Abstract}
+
+The artifact contains everything needed to reproduce the FPGA results of \sys on an AMD Alveo U280: FPGA bitstream, the HLS kernel sources and XRT hosts, the circuit compiler that turns a SIEVE IR circuit into a VLIW schedule, the CPU baseline (the schmivitz VOLEitH prover and verifier of the swanky library), all evaluated circuits with their test vectors, and one script per experiment.
+Each script runs the CPU baseline and the board, and prints every measured number next to its reference value and the
+deviation. An FPGA run passes only if every proof equals the CPU prover's proof bit for bit.
+The artifact also contains the flow that rebuilds the bitstream from the kernel sources, and a flow that estimates the FPGA times from RTL co-simulation for those without the board.
+
+\subsection{Artifact check-list (meta-information)}
+
+{\small
+\begin{itemize}
+  \item {\bf Algorithm: } VOLE-in-the-Head zero-knowledge proofs over Boolean circuits: GGM tree commitment, VOLE conversion, VOLEHash, and gate-by-gate evaluation with QuickSilver checks over $\mathbb{F}_{2^{128}}$; software pipelining across proofs.
+  \item {\bf Program: } AES-256, SHA-256, Keccak-$f$, a synthetic circuit, and Merkle membership at depth 2, 4, 8, 16 and 32, as SIEVE IR circuits. All included.
+  \item {\bf Compilation: } g++ 9.4 for the hosts (prebuilt binaries included); Rust 1.95.0 for the CPU baseline (pinned, installed by \texttt{rustup}); Vitis 2023.2 only to rebuild the bitstream or to rerun the RTL co-simulation (both optional).
+  \item {\bf Binary: } \texttt{prover.xclbin} for the U280 and x86-64 Linux hosts are included.
+  \item {\bf Data set: } Circuits, private inputs, compiled schedules and reference dumps written by the CPU prover; 1.0\,GB unpacked, included.
+  \item {\bf Run-time environment: } Ubuntu 20.04, XRT 2.16.204 (2023.2). Root access to set the cpufreq governor and to read RAPL energy counters.
+  \item {\bf Hardware: } AMD Alveo U280 (shell \texttt{xilinx\_\allowbreak u280\_\allowbreak gen3x16\_\allowbreak xdma\_\allowbreak base\_\allowbreak 1}) in an x86-64 host. The reported software reference numbers use an Intel Core i7-10700K with 64\,GB RAM. Power is read from the card's on-board sensors and from Intel RAPL. Without the card, Section~\ref{sec:ae-noboard} gives an estimate.
+  \item {\bf Run-time state: } Idle machine, sole user, cpufreq governor \texttt{performance}. Under \texttt{ondemand} the CPU baseline is about 50\% slower.
+  \item {\bf Execution: } Shell scripts, about 45 minutes in total. A hung kernel is recovered by resetting the card (\texttt{xbutil reset}), which the scripts do after a timeout.
+  \item {\bf Metrics: } Time per proof generation and per verification, speedup over the CPU baseline, stage breakdown, power, energy efficiency (proofs/J), resource utilization.
+  \item {\bf Output: } Console tables and CSV files under \texttt{results/}; every value is printed with its reference value and the deviation. The authors' own outputs are in \texttt{reference\_results/}.
+  \item {\bf Experiments: } Five scripts (E1--E5) and one report script with the board; one script that rebuilds the bitstream and one estimate from RTL co-simulation without it; maximum allowable variation is given per experiment in Section~\ref{sec:ae-expected}.
+  \item {\bf How much disk space required (approximately)?: } 3\,GB (1.7\,GB artifact, 1.1\,GB baseline build); 8\,GB more to rebuild the bitstream.
+  \item {\bf How much time is needed to prepare workflow (approximately)?: } 10 minutes, including the first build of the CPU baseline (longer if needed to install vivado and vitis).
+  \item {\bf How much time is needed to complete experiments (approximately)?: } 45 minutes with the board (+5 hours if needed to resynthesize hardware). Without the board: seconds with the included co-simulation reports, 2 hours to regenerate them.
+  \item {\bf Publicly available?: } Yes.
+  \item {\bf Code licenses (if publicly available)?: } MIT
+  \item {\bf Workflow framework used?: } None; plain shell and Python scripts.
+  \item {\bf Archived (provide DOI)?: } To be added after the conclusion of artifact evaluation.
+\end{itemize}
+}
+
+\subsection{Description}
+
+\subsubsection{How to access}
+
+The artifact is available at \artifacturl; the archive is 0.4\,GB and needs 3\,GB after
+unpacking and building.
+
+\subsubsection{Hardware dependencies}
+
+An AMD Alveo U280 with the \texttt{xilinx\_u280\_gen3x16\_xdma\_base\_1} shell; the bitstream does not run on other
+cards.
+The FPGA-side times do not depend on the host CPU beyond the host's protocol work; speedups and energy gains are ratios
+against the host CPU and therefore do.
+Energy measurements need Intel RAPL (package, core and DRAM domains).
+Rebuilding the bitstream and the evaluation without an FPGA (Section~\ref{sec:ae-noboard}) need no card.
+
+\subsubsection{Software dependencies}
+
+XRT 2.16 (2023.2) to run the hosts.
+Rust through \texttt{rustup} (the toolchain is pinned in \texttt{baseline/rust-toolchain}) and network access for the
+first build of the baseline.
+Python~3 with the standard library only.
+g++ and the Vitis HLS headers only to rebuild the hosts, Vitis and Vivado 2023.2 only to rebuild the bitstream, Vitis HLS 2023.2 only to rerun the RTL co-simulation; all three are optional to reproduce the results.
+
+\subsubsection{Data sets}
+
+All evaluated Boolean circuits are in SIEVE IR and are included, together with the generators that produced them.
+Each circuit directory holds the circuit, the private input, the compiled schedule, and reference dumps of the CPU
+prover, against which the hosts compare everything they compute.
+
+
+\subsection{Installation}
+
+Unpack the archive on a machine with XRT and the U280; nothing else needs to be installed.
+The basic test is \texttt{./kick\_the\_tires.sh}.
+It takes 5 to 10 minutes: it checks the environment, runs the host's protocol code against the CPU prover's dumps
+without the FPGA, proves and verifies SHA-256 on the board, and runs one CPU benchmark.
+It prints one \texttt{[ok]} line per step, with the measured times (about 1.06\,ms per proof, 1.18\,ms per
+verification, 7.0\,ms on the CPU), and ends with \texttt{kick-the-tires: all OK}.
+
+\subsection{Experiment workflow}
+
+With the board:
+\begin{itemize}
+  \item \texttt{./run\_all.sh}: all experiments, 45 minutes
+  \item \texttt{experiments/E1\_runtime/run.sh}: 6 minutes
+  \item \texttt{experiments/E2\_energy/run.sh}: 35 minutes
+  \item \texttt{experiments/E3\_livewire/run.sh all}: 3 minutes
+  \item \texttt{experiments/E4\_isolation/run.sh}: 1 minute
+  \item \texttt{experiments/E5\_breakdown/run.sh}: 1 minute
+  \item \texttt{python3 fpga/reports/table4.py}
+\end{itemize}
+Each script switches the cpufreq governor to \texttt{performance}, runs the CPU baseline (criterion, through
+\texttt{cargo bench}) and the board, restores the governor, and prints a table.
+Raw logs of every run are kept under \texttt{results/E*/logs}; the layout of the sources is described in
+\texttt{README.md}.
+
+Rebuilding the bitstream from the kernel sources (optional, no board, Vitis 2023.2):
+\begin{itemize}
+  \item \texttt{fpga/build/build\_bitstream.sh}: the complete build, 5 hours
+  \item \texttt{fpga/build/build\_bitstream.sh status}: progress of a running build
+  \item \texttt{fpga/build/build\_bitstream.sh test}: the basic test on the new bitstream (with the board)
+\end{itemize}
+The script runs high-level synthesis of the two kernels (4 minutes), then logic synthesis, placement, routing and
+bitstream generation in Vivado (5 hours), and prints the slack of the 130\,MHz kernel clock and the utilization next
+to those of the shipped build. \texttt{XCLBIN=<file>} runs any script of the artifact on the new bitstream.
+
+Without an FPGA (Vitis HLS 2023.2 only):
+\begin{itemize}
+  \item \texttt{python3 experiments/noboard/estimate.py}: seconds, from the included co-simulation reports
+  \item \texttt{experiments/noboard/cosim.sh prover commit sha256}: 25 minutes
+  \item \texttt{experiments/noboard/cosim.sh prover ge sha256}: 12 minutes
+  \item \texttt{experiments/noboard/cosim.sh verifier commit sha256}: 48 minutes
+  \item \texttt{experiments/noboard/cosim.sh verifier ge sha256}: 19 minutes
+\end{itemize}
+\texttt{cosim.sh <prover|verifier> <commit|ge> <circuit>} synthesizes one kernel and co-simulates its RTL on one
+circuit, 7 to 64 minutes per run; regenerating all 20 reports (two kernels, prover and verifier, five circuits) takes
+2 hours with the runs in parallel on the evaluation machine. \texttt{estimate.py} turns the cycle counts into an
+estimated time per proof and per verification (Section~\ref{sec:ae-noboard}).
+
+\subsection{Evaluation and expected results}
+\label{sec:ae-expected}
+
+All board runs must report \texttt{PASS}. The maximum allowable variation is stated per experiment; the variation of our
+own re-run on the evaluation machine is given in parentheses.
+
+\begin{itemize}
+  \item {\bf E1, Figure~7.} Time per proof and per verification of the CPU baseline and of \sys on nine circuits
+  (\texttt{results/E1/fig7.csv}). Expected: proving 4.9--6.7$\times$ and verification 4.3--5.7$\times$ faster; each of
+  the 18 speedups within 10\% of the figure (ours: within 6\%).
+  \item {\bf E2, Table~5.} Energy efficiency in proofs/J; CPU power from RAPL, \sys power from the card's sensors plus
+  host RAPL (\texttt{results/E2/energy.csv}). Expected: core-fabric gains within 10\% and full-system gains within 15\%
+  of the table (ours: within 6.1\%). The power drawn by the host while the FPGA runs is the least repeatable quantity.
+  \item {\bf E3, Figure~8.} Six variants of the synthetic circuit with identical gates and 1K to 32K live wires
+  (\texttt{results/E3/livewire.csv}). Expected: the spill counts are exact (0, 0, 567, 8{,}196, 12{,}034, 13{,}953);
+  pipelined periods within 5\% of the reference (ours: 3\%); GateEval time within 10\% (ours: 3\%), about
+  1.65$\times$ slower at 32K than at 1K.
+  \item {\bf E4, Section~6.7.} Pipelined proofs with a different witness and seed per proof, 24{,}000 proofs over four
+  circuits. Expected, exactly: 0 mismatching proofs in the random-order and alternating runs, and the two negative
+  controls flag every proof whose predecessor had a different witness and no other. Timing grouped by witness: pairwise
+  differences of at most a few microseconds (ours: at most 1.6\,$\mu$s on periods of 0.74--1.75\,ms).
+  \item {\bf E5, Figure~9.} Single-proof stage breakdown of SHA-256 (\texttt{results/E5/breakdown.csv}). Expected:
+  serialized totals of 2.36\,ms (prover) and 2.23\,ms (verifier), each component within 10\%.
+  \item {\bf Table~4.} \texttt{fpga/reports/table4.py} prints the utilization from the post-route reports of the build
+  that produced the shipped bitstream; the numbers are exact. Regenerating them means rebuilding the bitstream
+  (\texttt{fpga/build/build\_bitstream.sh}).
+\end{itemize}
+The ablation study (Figure~10) combines board measurements, a cycle model and a synthesis-only naive design; it is not part of the scripted evaluation.
+
+\subsection{Evaluation without an FPGA}
+\label{sec:ae-noboard}
+
+Evaluators without an FPGA can estimate runtime and speedup using the provided RTL co-simulation reports by running \texttt{experiments/noboard/estimate.py} with Python~3. Reports can optionally be regenerated using \texttt{experiments/noboard/cosim.sh} with Vitis HLS 2023.2.
+
+The estimated runtime is derived from kernel cycle counts at 130\,MHz. Kernel-only estimates underestimate actual end-to-end runtime due to host-side computation and kernel launch overhead: on the four circuits without spills (AES-256, SHA-256, Keccak-$f$, Merkle depth~2) they are 2--30\% below the measured time per proof and 14--27\% below the measured time per verification. With the host steps and the launch overhead measured on the evaluation machine added, which the script also prints, the estimate is within 4\% of the board on these circuits. For Synthetic~C, whose GateEval spills, the co-simulation is slower than the board and the estimates are 11--26\% above it. Energy measurements require physical hardware.
+
+\subsection{Methodology}
+
+Submission, reviewing and badging methodology:
+
+\begin{itemize}
+  \item \url{https://www.acm.org/publications/policies/artifact-review-badging}
+  \item \url{http://cTuning.org/ae/submission-20201122.html}
+  \item \url{http://cTuning.org/ae/reviewing-20201122.html}
+\end{itemize}

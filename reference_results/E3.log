@@ -1,0 +1,58 @@
+governor: performance   Mon 28 Dec 2026 09:35:17 PM EST
+board: 5 runs per circuit, about 3 minutes; one line per run
+LW lw1k S1 - PASS
+LW lw1k S2 - PASS
+LW lw1k S3 - PASS
+LW lw1k P 0.916 PASS
+LW lw1k V 0.959 PASS
+LW lw2k S1 - PASS
+LW lw2k S2 - PASS
+LW lw2k S3 - PASS
+LW lw2k P 0.901 PASS
+LW lw2k V 0.964 PASS
+LW lw4k S1 - PASS
+LW lw4k S2 - PASS
+LW lw4k S3 - PASS
+LW lw4k P 0.923 PASS
+LW lw4k V 0.945 PASS
+LW lw8k S1 - PASS
+LW lw8k S2 - PASS
+LW lw8k S3 - PASS
+LW lw8k P 0.971 PASS
+LW lw8k V 1.056 PASS
+LW lw16k S1 - PASS
+LW lw16k S2 - PASS
+LW lw16k S3 - PASS
+LW lw16k P 1.029 PASS
+LW lw16k V 1.110 PASS
+LW lw32k S1 - PASS
+LW lw32k S2 - PASS
+LW lw32k S3 - PASS
+LW lw32k P 1.056 PASS
+LW lw32k V 1.142 PASS
+CPU baseline: 12 benchmarks, about 6 minutes; one line per benchmark, about 30 s apart
+lw1k_prove              time:   [5.2927 ms 5.3148 ms 5.3372 ms]
+lw1k_verify             time:   [5.1057 ms 5.1365 ms 5.1808 ms]
+lw2k_prove              time:   [5.2608 ms 5.2813 ms 5.3022 ms]
+lw2k_verify             time:   [5.0894 ms 5.1068 ms 5.1240 ms]
+lw4k_prove              time:   [5.2408 ms 5.2611 ms 5.2818 ms]
+lw4k_verify             time:   [5.1174 ms 5.1346 ms 5.1516 ms]
+lw8k_prove              time:   [5.3117 ms 5.3398 ms 5.3689 ms]
+lw8k_verify             time:   [5.1133 ms 5.1305 ms 5.1475 ms]
+lw16k_prove             time:   [5.3869 ms 5.4238 ms 5.4622 ms]
+lw16k_verify            time:   [5.1166 ms 5.1351 ms 5.1544 ms]
+lw32k_prove             time:   [5.2709 ms 5.2987 ms 5.3306 ms]
+lw32k_verify            time:   [5.1036 ms 5.1235 ms 5.1435 ms]
+governor restored: ondemand
+         live | spills bundles | GateEval pass 1 ms | latency ms      | period P ms       | period V ms       |   wait p1 | CPU P / V ms -> speedup
+        wires |                | meas (ref)        | meas (ref)      | meas (ref)        | meas (ref)        |        ms |
+lw1k     1000 |      0   48031 |  0.560 (0.568)     | 1.425 (1.417)    |  0.916 (0.897)    |  0.959 (0.957)    |     0.000 | 5.315 / 5.136 -> 5.8x / 5.4x
+lw2k     2000 |      0   48015 |  0.568 (0.555)     | 1.420 (1.419)    |  0.901 (0.896)    |  0.964 (0.951)    |     0.000 | 5.281 / 5.107 -> 5.9x / 5.3x
+lw4k     4000 |    567   62182 |  0.692 (0.671)     | 1.555 (1.547)    |  0.923 (0.895)    |  0.945 (0.948)    |     0.000 | 5.261 / 5.135 -> 5.7x / 5.4x
+lw8k     8000 |   8196   64520 |  0.819 (0.808)     | 1.699 (1.664)    |  0.971 (0.972)    |  1.056 (1.059)    |     0.078 | 5.340 / 5.130 -> 5.5x / 4.9x
+lw16k   16000 |  12034   64172 |  0.909 (0.908)     | 1.758 (1.775)    |  1.029 (1.030)    |  1.110 (1.112)    |     0.133 | 5.424 / 5.135 -> 5.3x / 4.6x
+lw32k   32000 |  13953   64003 |  0.930 (0.940)     | 1.759 (1.795)    |  1.056 (1.059)    |  1.142 (1.142)    |     0.153 | 5.299 / 5.123 -> 5.0x / 4.5x
+
+wrote results/E3/livewire.csv
+GateEval pass 1 at 32K live wires vs 1K: +66% (reference: +65%; single runs range from +56% to +70%).  No spill below 2,048 values held; the pipelined period
+moves less than pass 1 because pass 1 runs underneath the commit side (column `wait p1` = what is not hidden).

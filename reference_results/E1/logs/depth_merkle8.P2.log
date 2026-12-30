@@ -1,0 +1,7 @@
+=== SOFTWARE-PIPELINED self-hosted prover (merkle8): 200 proofs ===
+  total 1340.251 ms  ->  6.701 ms/proof  (149 proofs/s)
+  PROF per proof: GGM||chall1 1.600 | Hash 2.264 | host chi 0.764 | wait pass1 0.418 | masks under pass2 0.324 | rest of pass2 1.202 | check+chall3+open 0.053 | wait Convert 0.048 ms
+  witness: extended + seed derived on a HELPER THREAD, one proof ahead: 0.011 ms/proof on the main thread; witness == reference, seed == reference
+  proof tail: masks + chall3 + opening computed for every proof; reference for it: present, compared
+  (single-proof latency: ./host_prover <xclbin> 20 merkle8)
+  [PASS -- every proof: a0/a1, chall1, chi, v*/u*, b~/a~, chall3 and the opening == CPU prover]

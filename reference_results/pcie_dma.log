@@ -1,0 +1,103 @@
+Details               : Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10877.4 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10132.2 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11041.1 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10997.5 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11305.9 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10713.1 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11596.3 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10730.6 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11154.2 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11595.3 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11642.7 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11198.6 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10994.2 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10719.4 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10879.7 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10676.0 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11036.4 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10665.3 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10889.9 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11099.1 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11016.4 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10826.4 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11181.5 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10528.9 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10814.9 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11307.4 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11129.5 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10575.9 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10883.9 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11327.4 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10827.3 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11258.7 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10904.8 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10906.6 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11187.8 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10570.2 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11014.1 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11419.9 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10562.8 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11235.0 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11084.7 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10992.3 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11080.3 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11025.5 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11004.1 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10966.4 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10989.0 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11379.8 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11031.2 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10798.0 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10841.0 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11558.1 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10534.1 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11476.7 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11112.6 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10812.2 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10699.7 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11398.5 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11033.1 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11171.2 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 11102.0 MB/s
+Host <- PCIe <- FPGA read bandwidth = 10864.0 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 10990.4 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11256.2 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 7754.4 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11704.3 MB/s
+Buffer size - '16 MB'
+Host -> PCIe -> FPGA write bandwidth = 7818.8 MB/s
+Host <- PCIe <- FPGA read bandwidth = 11644.2 MB/s
+Test Status           : [PASSED]

@@ -1,0 +1,11 @@
+role,component,ms
+Prover,GGM + VOLE convert,0.755
+Prover,VOLEHash,0.367
+Prover,GateEval,0.851
+Prover,Host Fiat-Shamir,0.279
+Prover,PCIe/XRT,0.112
+Verifier,GGM rec. + VOLE convert,0.689
+Verifier,VOLEHash,0.358
+Verifier,GateEval,0.852
+Verifier,Host Fiat-Shamir,0.322
+Verifier,PCIe/XRT,0.008

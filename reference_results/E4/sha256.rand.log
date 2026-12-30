@@ -1,0 +1,5 @@
+=== SOFTWARE-PIPELINED self-hosted prover (sha256_w0): 4000 proofs ===
+  total 4204.975 ms  ->  1.051 ms/proof  (951 proofs/s)
+  AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  (single-proof latency: ./host_prover <xclbin> 20 sha256_w0)
+  [PASS -- every proof's a0/a1 + chall1 + chi correct]

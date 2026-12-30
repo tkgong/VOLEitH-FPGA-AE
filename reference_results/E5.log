@@ -1,0 +1,32 @@
+governor: performance   Mon 28 Dec 2026 09:38:55 PM EST
+BD sha256 P1 - PASS
+BD sha256 V1 - PASS
+BD sha256 P2 - PASS
+BD sha256 V2 - PASS
+BD sha256 P3 - PASS
+BD sha256 V3 - PASS
+governor restored: ondemand
+Prover, sha256, median of 3 runs                     ms   share   (reference ms, share; deviation)
+  GGM + VOLE convert                          0.729   30.8%   (0.755, 31.9%;  -3.4%)
+  VOLEHash                                    0.347   14.6%   (0.367, 15.5%;  -5.4%)
+  GateEval                                    0.897   37.9%   (0.851, 36.0%;  +5.4%)
+  Host Fiat-Shamir                            0.284   12.0%   (0.279, 11.8%;  +1.8%)
+  PCIe/XRT                                    0.112    4.7%   (0.112,  4.7%;  +0.0%)
+  serialized total                            2.369  100.0%   (2.364, 100.0%;  +0.2%)
+  single-proof latency (stages overlapped)    1.983
+    of which witness extension + seed (host)  0.251
+    of which masks (host, under pass 2)       0.049
+    of which chall3 + opening (host)          0.016
+  GGM + Convert as ONE kernel call (as run)   0.660
+
+Verifier, sha256, median of 3 runs                     ms   share   (reference ms, share; deviation)
+  GGM rec. + VOLE convert                     0.668   30.1%   (0.689, 30.9%;  -3.0%)
+  VOLEHash                                    0.354   16.0%   (0.358, 16.1%;  -1.1%)
+  GateEval                                    0.856   38.6%   (0.852, 38.2%;  +0.5%)
+  Host Fiat-Shamir                            0.330   14.9%   (0.322, 14.4%;  +2.5%)
+  PCIe/XRT                                    0.009    0.4%   (0.008,  0.4%; +12.5%)
+  serialized total                            2.217  100.0%   (2.229, 100.0%;  -0.5%)
+  single-proof latency (stages overlapped)    2.200
+
+wrote results/E5/breakdown.csv
+largest deviation of a component from the reference: 5.4%  (expected: within 10%; PCIe/XRT is tens of microseconds and excluded)

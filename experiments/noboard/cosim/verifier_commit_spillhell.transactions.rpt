@@ -1,0 +1,9 @@
+                             latency        interval
+transaction       0:           61926           61921
+transaction       1:           61527           61522
+transaction       2:           62281           62276
+transaction       3:           62256           62251
+transaction       4:           62256           62251
+transaction       5:           29193           29188
+transaction       6:           62381           62376
+transaction       7:           28707               x

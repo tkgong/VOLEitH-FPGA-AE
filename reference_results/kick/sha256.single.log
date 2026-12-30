@@ -1,0 +1,50 @@
+[t3] sync=0.285 xor+chall1=0.193 hash=0.348 g1_tail=0.000
+[t4] host(chi round)=0.285 pass2=0.231
+[ok] FS root/iv == swanky (self-hosted)
+
+--- component breakdown (sha256), SERIALIZED, avg of 10 ---
+  compute  GGM+coms (mode0, 2 CUs)     :   0.291 ms
+  compute  Convert  (mode2, 2 CUs)     :   0.442 ms
+  compute  GGM+Convert MERGED (mode4)  :   0.660 ms  (vs split 0.733)
+  compute  FULL COMMIT (mode5, dev FS) :   0.000 ms  (vs m4+chall1+hash 1.180)
+  compute  VOLEHash (mode3, 2 CUs)     :   0.345 ms
+  compute  GateEval pass1 (eval+d+spill):  0.650 ms
+  compute  GateEval pass2 (chi accum)  :   0.207 ms
+  compute  GateEval pass3 (DEV chi+acc) :  0.000 ms  (vs host chi+pass2 0.311)
+  pcie-d2h coms ci0+ci1   (   0.5 KB)   :   0.014 ms
+  pcie-d2h u0+corrections (  49.9 KB)   :   0.038 ms
+  pcie-d2h vt+ut+u        (   5.3 KB)   :   0.039 ms
+  pcie-d2h d+a0/a1 out    (   3.0 KB)   :   0.025 ms
+  host     h_com fold                  :   0.007 ms
+  host     chall1 (xor+SHAKE corr)     :   0.174 ms
+  host     chi round (h_V+merlin+d)    :   0.104 ms
+  SUM compute 1.935 + pcie 0.116 + host 0.285 = 2.337 ms (serialized; overlapped total 1.981)
+  hbm-internal handoff (inside kernel time, never crosses PCIe):
+    u 3008 B + V 385024 B (Convert->GateEval) + terms 722432 B (GE pass1->pass2)
+[ok] FS chall1 == swanky (self-hosted)
+[ok] FS chi == swanky (self-hosted)
+[ok] u == swanky
+[ok] V (128x23341) == swanky
+[ok] u_tilda == swanky (hash ran with DERIVED chall1)
+[ok] h_V == swanky
+[ok] a0_tilde == swanky (chi-split, DERIVED chi)
+[ok] a1_tilde == swanky (chi-split, DERIVED chi)
+[ok] d == swanky (ge pass1)
+[ok] v* (mask, from V[l..l+128) read off the device) == swanky
+[ok] u* (mask) == swanky
+[ok] b~ = a0 + v* == swanky
+[ok] a~ = a1 + u* == swanky
+[ok] chall3 (decommitment challenge) == swanky
+[ok] opening: 16 x (8 siblings + hidden-leaf commitment) == swanky
+  proof tail per proof: masks 0.052 ms (overlapped with pass 2) + b~/a~/chall3/opening 0.016 ms (after pass 2)
+[ok] extended witness (host plain evaluation) == reference
+[ok] seed (root, iv) derived from it == reference
+  witness extension + seed per proof: 0.260 ms (before the commit, inside the total)
+
+=== SELF-HOSTED VOLEitH PROVER (sha256) on U280 -- avg of 20 iters, warm ===
+  real Fiat-Shamir: chall1 + chi derived on host mid-proof (dumps = assertions)
+  [1+2] commit front (mode4 GGM+Conv)  :   0.924 ms  (h_com folded in [3])
+  [3] OVERLAP ge-pass1 || chall1+Hash  :   0.676 ms
+  [4] chi round + ge-pass2 (accumulate):   0.381 ms
+  TOTAL prover latency                 :   1.981 ms
+  [PASS -- self-hosted FS, all outputs identical to swanky]

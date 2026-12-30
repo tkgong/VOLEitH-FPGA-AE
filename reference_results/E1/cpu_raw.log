@@ -1,0 +1,372 @@
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking aes256_prove_interp
+Benchmarking aes256_prove_interp: Warming up for 3.0000 s
+Benchmarking aes256_prove_interp: Collecting 100 samples in estimated 5.1194 s (1200 iterations)
+Benchmarking aes256_prove_interp: Analyzing
+aes256_prove_interp     time:   [4.2596 ms 4.2784 ms 4.2972 ms]
+                        change: [−4.2294% −3.5322% −2.8728%] (p = 0.00 < 0.05)
+                        Performance has improved.
+
+Benchmarking aes256_verify_interp
+Benchmarking aes256_verify_interp: Warming up for 3.0000 s
+Benchmarking aes256_verify_interp: Collecting 100 samples in estimated 5.1889 s (1300 iterations)
+Benchmarking aes256_verify_interp: Analyzing
+aes256_verify_interp    time:   [3.9900 ms 4.0002 ms 4.0104 ms]
+                        change: [−0.4056% −0.0478% +0.2965%] (p = 0.80 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking sha256_prove
+Benchmarking sha256_prove: Warming up for 3.0000 s
+Benchmarking sha256_prove: Collecting 100 samples in estimated 5.7143 s (800 iterations)
+Benchmarking sha256_prove: Analyzing
+sha256_prove            time:   [7.0757 ms 7.1049 ms 7.1335 ms]
+                        change: [−0.0923% +0.4609% +1.0352%] (p = 0.11 > 0.05)
+                        No change in performance detected.
+Found 7 outliers among 100 measurements (7.00%)
+  6 (6.00%) low mild
+  1 (1.00%) high mild
+
+Benchmarking sha256_verify
+Benchmarking sha256_verify: Warming up for 3.0000 s
+Benchmarking sha256_verify: Collecting 100 samples in estimated 5.2805 s (800 iterations)
+Benchmarking sha256_verify: Analyzing
+sha256_verify           time:   [6.5768 ms 6.6004 ms 6.6239 ms]
+                        change: [−2.1641% −1.6111% −1.0907%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+
+Benchmarking sha3_prove
+Benchmarking sha3_prove: Warming up for 3.0000 s
+Benchmarking sha3_prove: Collecting 100 samples in estimated 5.4544 s (500 iterations)
+Benchmarking sha3_prove: Analyzing
+sha3_prove              time:   [10.821 ms 10.881 ms 10.940 ms]
+                        change: [−1.6205% −0.8321% −0.0586%] (p = 0.04 < 0.05)
+                        Change within noise threshold.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) low mild
+
+Benchmarking sha3_verify
+Benchmarking sha3_verify: Warming up for 3.0000 s
+Benchmarking sha3_verify: Collecting 100 samples in estimated 5.9464 s (600 iterations)
+Benchmarking sha3_verify: Analyzing
+sha3_verify             time:   [9.9110 ms 9.9423 ms 9.9728 ms]
+                        change: [−2.3187% −1.6143% −0.9599%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+
+Benchmarking merkle2_prove
+Benchmarking merkle2_prove: Warming up for 3.0000 s
+Benchmarking merkle2_prove: Collecting 100 samples in estimated 5.9847 s (500 iterations)
+Benchmarking merkle2_prove: Analyzing
+merkle2_prove           time:   [11.961 ms 12.022 ms 12.082 ms]
+                        change: [−1.2447% −0.5253% +0.1569%] (p = 0.15 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) low mild
+
+Benchmarking merkle2_verify
+Benchmarking merkle2_verify: Warming up for 3.0000 s
+Benchmarking merkle2_verify: Collecting 100 samples in estimated 5.6205 s (500 iterations)
+Benchmarking merkle2_verify: Analyzing
+merkle2_verify          time:   [11.249 ms 11.297 ms 11.345 ms]
+                        change: [−1.2878% −0.7215% −0.1346%] (p = 0.02 < 0.05)
+                        Change within noise threshold.
+
+Benchmarking spillhell_prove
+Benchmarking spillhell_prove: Warming up for 3.0000 s
+Benchmarking spillhell_prove: Collecting 100 samples in estimated 5.2802 s (1000 iterations)
+Benchmarking spillhell_prove: Analyzing
+spillhell_prove         time:   [5.2606 ms 5.2811 ms 5.3019 ms]
+                        change: [−2.6278% −1.9959% −1.3640%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking spillhell_verify
+Benchmarking spillhell_verify: Warming up for 3.0000 s
+Benchmarking spillhell_verify: Collecting 100 samples in estimated 5.1091 s (1000 iterations)
+Benchmarking spillhell_verify: Analyzing
+spillhell_verify        time:   [5.0907 ms 5.1104 ms 5.1298 ms]
+                        change: [−1.6135% −1.1232% −0.6607%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) low mild
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking depth4_merkle_prove
+Benchmarking depth4_merkle_prove: Warming up for 3.0000 s
+Benchmarking depth4_merkle_prove: Collecting 100 samples in estimated 6.2052 s (300 iterations)
+Benchmarking depth4_merkle_prove: Analyzing
+depth4_merkle_prove     time:   [20.704 ms 20.833 ms 20.961 ms]
+                        change: [−2.6261% −1.7791% −0.8925%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+
+Benchmarking depth4_merkle_verify
+Benchmarking depth4_merkle_verify: Warming up for 3.0000 s
+Benchmarking depth4_merkle_verify: Collecting 100 samples in estimated 6.0050 s (300 iterations)
+Benchmarking depth4_merkle_verify: Analyzing
+depth4_merkle_verify    time:   [19.939 ms 20.017 ms 20.094 ms]
+                        change: [−0.8729% −0.3032% +0.2676%] (p = 0.30 > 0.05)
+                        No change in performance detected.
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking depth8_merkle_prove
+Benchmarking depth8_merkle_prove: Warming up for 3.0000 s
+Benchmarking depth8_merkle_prove: Collecting 100 samples in estimated 8.8599 s (200 iterations)
+Benchmarking depth8_merkle_prove: Analyzing
+depth8_merkle_prove     time:   [44.515 ms 44.740 ms 44.973 ms]
+                        change: [−3.4555% −2.7455% −1.9968%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking depth8_merkle_verify
+Benchmarking depth8_merkle_verify: Warming up for 3.0000 s
+Benchmarking depth8_merkle_verify: Collecting 100 samples in estimated 7.4822 s (200 iterations)
+Benchmarking depth8_merkle_verify: Analyzing
+depth8_merkle_verify    time:   [37.293 ms 37.478 ms 37.667 ms]
+                        change: [−1.8640% −1.1864% −0.5100%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking depth16_merkle_prove
+Benchmarking depth16_merkle_prove: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 8.4s, or reduce sample count to 50.
+Benchmarking depth16_merkle_prove: Collecting 100 samples in estimated 8.3542 s (100 iterations)
+Benchmarking depth16_merkle_prove: Analyzing
+depth16_merkle_prove    time:   [83.232 ms 83.609 ms 84.006 ms]
+                        change: [−3.8143% −3.1953% −2.5034%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 3 outliers among 100 measurements (3.00%)
+  3 (3.00%) high mild
+
+Benchmarking depth16_merkle_verify
+Benchmarking depth16_merkle_verify: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.8s, or reduce sample count to 60.
+Benchmarking depth16_merkle_verify: Collecting 100 samples in estimated 7.8454 s (100 iterations)
+Benchmarking depth16_merkle_verify: Analyzing
+depth16_merkle_verify   time:   [78.473 ms 78.736 ms 79.021 ms]
+                        change: [−3.7989% −3.0910% −2.4129%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 7 outliers among 100 measurements (7.00%)
+  5 (5.00%) high mild
+  2 (2.00%) high severe
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking depth32_merkle_prove
+Benchmarking depth32_merkle_prove: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 16.3s, or reduce sample count to 30.
+Benchmarking depth32_merkle_prove: Collecting 100 samples in estimated 16.332 s (100 iterations)
+Benchmarking depth32_merkle_prove: Analyzing
+depth32_merkle_prove    time:   [164.68 ms 165.28 ms 165.89 ms]
+                        change: [−2.5689% −2.0742% −1.5646%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+Benchmarking depth32_merkle_verify
+Benchmarking depth32_merkle_verify: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 16.0s, or reduce sample count to 30.
+Benchmarking depth32_merkle_verify: Collecting 100 samples in estimated 16.023 s (100 iterations)
+Benchmarking depth32_merkle_verify: Analyzing
+depth32_merkle_verify   time:   [157.21 ms 157.70 ms 158.20 ms]
+                        change: [−0.1369% +0.2925% +0.7029%] (p = 0.16 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+

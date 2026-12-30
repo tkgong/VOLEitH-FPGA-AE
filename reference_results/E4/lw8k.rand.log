@@ -1,0 +1,5 @@
+=== SOFTWARE-PIPELINED self-hosted prover (lw8k_w0): 4000 proofs ===
+  total 3885.334 ms  ->  0.971 ms/proof  (1030 proofs/s)
+  AB: witnesses=4 order=rand fault=0 | proofs whose predecessor had a different witness: 3028 | MISMATCHING PROOFS: 0 of 4000
+  (single-proof latency: ./host_prover <xclbin> 20 lw8k_w0)
+  [PASS -- every proof's a0/a1 + chall1 + chi correct]

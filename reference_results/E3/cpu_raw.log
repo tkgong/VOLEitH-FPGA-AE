@@ -1,0 +1,354 @@
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw1k_prove
+Benchmarking lw1k_prove: Warming up for 3.0000 s
+Benchmarking lw1k_prove: Collecting 100 samples in estimated 5.2853 s (1000 iterations)
+Benchmarking lw1k_prove: Analyzing
+lw1k_prove              time:   [5.2927 ms 5.3148 ms 5.3372 ms]
+                        change: [−2.6654% −1.9489% −1.2977%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking lw1k_verify
+Benchmarking lw1k_verify: Warming up for 3.0000 s
+Benchmarking lw1k_verify: Collecting 100 samples in estimated 5.1187 s (1000 iterations)
+Benchmarking lw1k_verify: Analyzing
+lw1k_verify             time:   [5.1057 ms 5.1365 ms 5.1808 ms]
+                        change: [−1.7518% −1.0235% −0.0917%] (p = 0.01 < 0.05)
+                        Change within noise threshold.
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) low severe
+  1 (1.00%) high severe
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw2k_prove
+Benchmarking lw2k_prove: Warming up for 3.0000 s
+Benchmarking lw2k_prove: Collecting 100 samples in estimated 5.3030 s (1000 iterations)
+Benchmarking lw2k_prove: Analyzing
+lw2k_prove              time:   [5.2608 ms 5.2813 ms 5.3022 ms]
+                        change: [−2.6833% −2.0305% −1.3934%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 5 outliers among 100 measurements (5.00%)
+  3 (3.00%) low mild
+  2 (2.00%) high mild
+
+Benchmarking lw2k_verify
+Benchmarking lw2k_verify: Warming up for 3.0000 s
+Benchmarking lw2k_verify: Collecting 100 samples in estimated 5.1119 s (1000 iterations)
+Benchmarking lw2k_verify: Analyzing
+lw2k_verify             time:   [5.0894 ms 5.1068 ms 5.1240 ms]
+                        change: [−1.8069% −1.2881% −0.7997%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) low mild
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw4k_prove
+Benchmarking lw4k_prove: Warming up for 3.0000 s
+Benchmarking lw4k_prove: Collecting 100 samples in estimated 5.2694 s (1000 iterations)
+Benchmarking lw4k_prove: Analyzing
+lw4k_prove              time:   [5.2408 ms 5.2611 ms 5.2818 ms]
+                        change: [−3.6940% −3.0229% −2.3407%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 2 outliers among 100 measurements (2.00%)
+  2 (2.00%) high mild
+
+Benchmarking lw4k_verify
+Benchmarking lw4k_verify: Warming up for 3.0000 s
+Benchmarking lw4k_verify: Collecting 100 samples in estimated 5.1147 s (1000 iterations)
+Benchmarking lw4k_verify: Analyzing
+lw4k_verify             time:   [5.1174 ms 5.1346 ms 5.1516 ms]
+                        change: [−1.4893% −0.9583% −0.4459%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) low mild
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw8k_prove
+Benchmarking lw8k_prove: Warming up for 3.0000 s
+Benchmarking lw8k_prove: Collecting 100 samples in estimated 5.2896 s (1000 iterations)
+Benchmarking lw8k_prove: Analyzing
+lw8k_prove              time:   [5.3117 ms 5.3398 ms 5.3689 ms]
+                        change: [−2.6261% −1.8565% −1.0856%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 6 outliers among 100 measurements (6.00%)
+  5 (5.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking lw8k_verify
+Benchmarking lw8k_verify: Warming up for 3.0000 s
+Benchmarking lw8k_verify: Collecting 100 samples in estimated 5.1389 s (1000 iterations)
+Benchmarking lw8k_verify: Analyzing
+lw8k_verify             time:   [5.1133 ms 5.1305 ms 5.1475 ms]
+                        change: [−0.9119% −0.3725% +0.1512%] (p = 0.17 > 0.05)
+                        No change in performance detected.
+Found 2 outliers among 100 measurements (2.00%)
+  1 (1.00%) low mild
+  1 (1.00%) high mild
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw16k_prove
+Benchmarking lw16k_prove: Warming up for 3.0000 s
+Benchmarking lw16k_prove: Collecting 100 samples in estimated 5.2783 s (1000 iterations)
+Benchmarking lw16k_prove: Analyzing
+lw16k_prove             time:   [5.3869 ms 5.4238 ms 5.4622 ms]
+                        change: [−1.0051% −0.1521% +0.6891%] (p = 0.72 > 0.05)
+                        No change in performance detected.
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+
+Benchmarking lw16k_verify
+Benchmarking lw16k_verify: Warming up for 3.0000 s
+Benchmarking lw16k_verify: Collecting 100 samples in estimated 5.1389 s (1000 iterations)
+Benchmarking lw16k_verify: Analyzing
+lw16k_verify            time:   [5.1166 ms 5.1351 ms 5.1544 ms]
+                        change: [−1.1630% −0.6520% −0.1387%] (p = 0.02 < 0.05)
+                        Change within noise threshold.
+Found 4 outliers among 100 measurements (4.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+warning: unused import: `aes::Aes128`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:4:5
+  |
+4 | use aes::Aes128;
+  |     ^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `BlockEncrypt` and `KeyInit`
+ --> edge/schmivitz/src/vole/crypto_primitives.rs:8:5
+  |
+8 |     BlockEncrypt, KeyInit,
+  |     ^^^^^^^^^^^^  ^^^^^^^
+
+warning: method `counter_to_bytes` is never used
+  --> edge/schmivitz/src/vole/crypto_primitives.rs:94:8
+   |
+82 | impl PRG {
+   | -------- method in this implementation
+...
+94 |     fn counter_to_bytes(&self) -> [u8; 16] {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `counter_to_bytes` is never used
+   --> edge/schmivitz/src/vole/crypto_primitives.rs:217:8
+    |
+186 | impl PRG_Stream {
+    | --------------- method in this implementation
+...
+217 |     fn counter_to_bytes(&self) -> [u8; 16] {
+    |        ^^^^^^^^^^^^^^^^
+
+warning: `schmivitz` (lib) generated 4 warnings (run `cargo fix --lib -p schmivitz` to apply 2 suggestions)
+    Finished `bench` profile [optimized + debuginfo] target(s) in 0.10s
+     Running benches/benchmark.rs (/home/dana336/Desktop/VOLE-ocity-AE/baseline/target/release/deps/benchmark-71889db3cd87b9b2)
+Gnuplot not found, using plotters backend
+Benchmarking lw32k_prove
+Benchmarking lw32k_prove: Warming up for 3.0000 s
+Benchmarking lw32k_prove: Collecting 100 samples in estimated 5.2784 s (1000 iterations)
+Benchmarking lw32k_prove: Analyzing
+lw32k_prove             time:   [5.2709 ms 5.2987 ms 5.3306 ms]
+                        change: [−3.0188% −2.3071% −1.5246%] (p = 0.00 < 0.05)
+                        Performance has improved.
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low mild
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+
+Benchmarking lw32k_verify
+Benchmarking lw32k_verify: Warming up for 3.0000 s
+Benchmarking lw32k_verify: Collecting 100 samples in estimated 5.1397 s (1000 iterations)
+Benchmarking lw32k_verify: Analyzing
+lw32k_verify            time:   [5.1036 ms 5.1235 ms 5.1435 ms]
+                        change: [−1.3265% −0.8368% −0.3496%] (p = 0.00 < 0.05)
+                        Change within noise threshold.
+

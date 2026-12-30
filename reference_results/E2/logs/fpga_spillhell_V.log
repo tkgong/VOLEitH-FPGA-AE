@@ -1,0 +1,12 @@
+FULL-FPGA verifier: spillhell l=16512 l_hat=16784 ands=16000 bundles=64003
+[ok] VOLE-hash check + chall1' (pipe)
+[ok] VERIFY ACCEPT (all 41666 proofs)
+[ok] NEGATIVE control: corrupted d REJECTED
+[ok] NEGATIVE control 2: corrupted opening (hidden-leaf commitment) REJECTED
+  PROF per proof: wait mode6 0.465 | chall1' (incl. tree-commitment check) 0.085 | drain ge(i-1)+decide 0.509 | q* under mode3 0.035 | rest of mode3 0.000 | h_V'+chi' 0.107 ms
+  complete verifier: Delta+opening from the proof, tree commitments rebuilt on the host, accept iff chall3' == chall3
+
+=== SW-PIPELINED FULL ON-FPGA VERIFIER (spillhell) -- SAME xclbin as the prover ===
+  41666 proofs, total 50150.575 ms  ->  1.204 ms/proof  (831 verifies/s)
+  steady state = max(CH0||CH1 mode6, ge pass4+pass5), not their sum
+  [PASS -- accepts honest proofs, rejects corrupted d]

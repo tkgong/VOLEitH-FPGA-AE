@@ -1,0 +1,5 @@
+=== SOFTWARE-PIPELINED self-hosted prover (lw1k): 1000 proofs ===
+  total 913.436 ms  ->  0.913 ms/proof  (1095 proofs/s)
+  PROF per proof: GGM||chall1 0.313 | Hash 0.302 | host chi 0.115 | wait pass1 0.000 | pass2+check 0.181 | wait Convert 0.000 ms
+  (single-proof latency: ./host_prover <xclbin> 20 lw1k)
+  [PASS -- every proof's a0/a1 + chall1 + chi correct]

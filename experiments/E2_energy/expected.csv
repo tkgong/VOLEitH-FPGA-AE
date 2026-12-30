@@ -1,0 +1,10 @@
+key,label,fabP_cpu,fabP_fpga,fabV_cpu,fabV_fpga,fullP_cpu,fullP_fpga,fullV_cpu,fullV_fpga
+paper/aes256,AES-256,3.12,111.15,4.05,114.32,2.97,16.18,3.82,15.19
+paper/spillhell,Synthetic C,2.40,77.33,3.02,69.32,2.30,11.30,2.86,10.09
+paper/sha256,SHA-256,1.91,73.08,2.36,67.70,1.81,10.97,2.23,9.91
+paper/sha3,Keccak-f,1.32,48.29,1.56,44.38,1.24,7.28,1.47,6.75
+paper/merkle2,Merkle Mem. depth 2,1.18,43.66,1.36,39.33,1.11,6.94,1.29,6.34
+depth/merkle4,Merkle Mem. depth 4,0.739,23.174,0.795,20.325,0.691,4.011,0.747,3.858
+depth/merkle8,Merkle Mem. depth 8,0.375,11.635,0.402,10.493,0.350,2.390,0.378,2.508
+depth/merkle16,Merkle Mem. depth 16,0.187,5.912,0.191,5.346,0.175,1.395,0.180,1.355
+depth/merkle32,Merkle Mem. depth 32,0.088,2.899,0.089,2.717,0.083,0.698,0.084,0.706

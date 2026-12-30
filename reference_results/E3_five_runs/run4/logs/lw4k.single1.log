@@ -1,0 +1,40 @@
+[t3] sync=0.250 xor+chall1=0.104 hash=0.318 g1_tail=0.024
+[t4] host(chi round)=0.347 pass2=0.176
+[ok] FS root/iv == swanky (self-hosted)
+
+--- component breakdown (lw4k), SERIALIZED, avg of 10 ---
+  compute  GGM+coms (mode0, 2 CUs)     :   0.295 ms
+  compute  Convert  (mode2, 2 CUs)     :   0.361 ms
+  compute  GGM+Convert MERGED (mode4)  :   0.580 ms  (vs split 0.657)
+  compute  FULL COMMIT (mode5, dev FS) :   0.000 ms  (vs m4+chall1+hash 0.993)
+  compute  VOLEHash (mode3, 2 CUs)     :   0.316 ms
+  compute  GateEval pass1 (eval+d+spill):  0.695 ms
+  compute  GateEval pass2 (chi accum)  :   0.181 ms
+  compute  GateEval pass3 (DEV chi+acc) :  0.000 ms  (vs host chi+pass2 0.261)
+  pcie-d2h coms ci0+ci1   (   0.5 KB)   :   0.013 ms
+  pcie-d2h u0+corrections (  35.1 KB)   :   0.025 ms
+  pcie-d2h vt+ut+u        (   4.5 KB)   :   0.027 ms
+  pcie-d2h d+a0/a1 out    (   2.1 KB)   :   0.014 ms
+  host     h_com fold                  :   0.007 ms
+  host     chall1 (xor+SHAKE corr)     :   0.097 ms
+  host     chi round (h_V+merlin+d)    :   0.081 ms
+  SUM compute 1.849 + pcie 0.080 + host 0.184 = 2.112 ms (serialized; overlapped total 1.566)
+  hbm-internal handoff (inside kernel time, never crosses PCIe):
+    u 2112 B + V 270336 B (Convert->GateEval) + terms 512064 B (GE pass1->pass2)
+[ok] FS chall1 == swanky (self-hosted)
+[ok] FS chi == swanky (self-hosted)
+[ok] u == swanky
+[ok] V (128x16512) == swanky
+[ok] u_tilda == swanky (hash ran with DERIVED chall1)
+[ok] h_V == swanky
+[ok] a0_tilde == swanky (chi-split, DERIVED chi)
+[ok] a1_tilde == swanky (chi-split, DERIVED chi)
+[ok] d == swanky (ge pass1)
+
+=== SELF-HOSTED VOLEitH PROVER (lw4k) on U280 -- avg of 20 iters, warm ===
+  real Fiat-Shamir: chall1 + chi derived on host mid-proof (dumps = assertions)
+  [1+2] commit front (mode4 GGM+Conv)  :   0.582 ms  (h_com folded in [3])
+  [3] OVERLAP ge-pass1 || chall1+Hash  :   0.694 ms
+  [4] chi round + ge-pass2 (accumulate):   0.290 ms
+  TOTAL prover latency                 :   1.566 ms
+  [PASS -- self-hosted FS, all outputs identical to swanky]

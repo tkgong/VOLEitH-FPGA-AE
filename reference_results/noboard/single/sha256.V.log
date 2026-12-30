@@ -1,0 +1,23 @@
+FULL-FPGA verifier: sha256 l=23341 l_hat=23613 ands=22573 bundles=52239
+[ok] verifier chall1' == proof transcript
+[ok] VOLE-hash check: H(Q~ ^ u~*D) == proof h_V
+[ok] verifier chi' == transcript
+[ok] VERIFY ACCEPT (all 100 iters): chall3' == chall3 (Delta + opening from the proof, tree commitments rebuilt on the host)
+  decision per proof (b~' + chall3'): 0.005 ms
+[ok] NEGATIVE control: corrupted d REJECTED
+
+=== FULL ON-FPGA VERIFIER (sha256) -- SAME xclbin as the prover, avg of 100 ===
+  [1] CH0||CH1 mode6: punctured GGM + Convert -> Q  :   0.679 ms
+  [2] ge pass4 + pass5 (q'=Q^d*Delta ON CHIP)       :   0.860 ms
+  TOTAL verify                                     :   2.223 ms
+
+--- component breakdown (sha256), avg of 100 ---
+  GGM Reconstruction + Convert (mode6, fused, 2 CUs) :   0.679 ms
+  VOLE Hash check (mode 3 over Q, both CUs)          :   0.357 ms
+  GateEval pass4 (verify eval, q'=Q^d*Delta on chip)  :   0.650 ms
+  GateEval pass5 (chi accumulate)                     :   0.210 ms
+  Host Fiat-Shamir (h_com'+chall1'+h_V'+chi' per proof):   0.328 ms
+  PCIe/XRT  d2h a0/a1 (64 B) + launch/poll            :   0.009 ms
+  (mode6 fuses punctured-GGM and Convert in ONE kernel invocation;
+   they cannot be split without a separate mode.)
+  [PASS -- accepts honest proof, rejects corrupted d]

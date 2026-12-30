@@ -1,0 +1,12 @@
+FULL-FPGA verifier: sha256 l=23341 l_hat=23613 ands=22573 bundles=52239
+[ok] VOLE-hash check + chall1' (pipe)
+[ok] VERIFY ACCEPT (all 1000 proofs)
+[ok] NEGATIVE control: corrupted d REJECTED
+[ok] NEGATIVE control 2: corrupted opening (hidden-leaf commitment) REJECTED
+  PROF per proof: wait mode6 0.523 | chall1' (incl. tree-commitment check) 0.148 | drain ge(i-1)+decide 0.230 | q* under mode3 0.050 | rest of mode3 0.072 | h_V'+chi' 0.147 ms
+  complete verifier: Delta+opening from the proof, tree commitments rebuilt on the host, accept iff chall3' == chall3
+
+=== SW-PIPELINED FULL ON-FPGA VERIFIER (sha256) -- SAME xclbin as the prover ===
+  1000 proofs, total 1173.027 ms  ->  1.173 ms/proof  (852 verifies/s)
+  steady state = max(CH0||CH1 mode6, ge pass4+pass5), not their sum
+  [PASS -- accepts honest proofs, rejects corrupted d]

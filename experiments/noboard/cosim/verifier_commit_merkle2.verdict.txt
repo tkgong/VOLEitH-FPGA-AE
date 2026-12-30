@@ -1,0 +1,10 @@
+[ok] verifier chall1' == proof transcript
+[ok] VOLE-hash check: H(Q~ ^ u~*D) == proof h_V
+[ok] verifier chi' == transcript
+[ok] iter 0 ACCEPT (full FS + VOLE-hash check)
+[PASS] VERIFIER host-model: every verify ACCEPTS on shared buffers
+[ok] verifier chall1' == proof transcript
+[ok] VOLE-hash check: H(Q~ ^ u~*D) == proof h_V
+[ok] verifier chi' == transcript
+[ok] iter 0 ACCEPT (full FS + VOLE-hash check)
+[PASS] VERIFIER host-model: every verify ACCEPTS on shared buffers

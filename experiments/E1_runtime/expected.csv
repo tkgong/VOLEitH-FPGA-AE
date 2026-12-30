@@ -1,0 +1,10 @@
+key,label,cpu_p_ms,fpga_p_ms,cpu_v_ms,fpga_v_ms
+paper/aes256,AES-256,4.21,0.76,3.97,0.74
+paper/spillhell,Synthetic C,5.21,1.07,5.07,1.18
+paper/sha256,SHA-256,6.91,1.05,6.54,1.15
+paper/sha3,Keccak-f,10.48,1.57,9.84,1.80
+paper/merkle2,Merkle 2,11.50,1.76,11.13,1.96
+depth/merkle4,Merkle 4,20.05,3.33,19.86,3.79
+depth/merkle8,Merkle 8,43.71,6.53,36.85,7.28
+depth/merkle16,Merkle 16,81.52,12.88,78.39,14.41
+depth/merkle32,Merkle 32,155.79,25.67,151.45,28.79

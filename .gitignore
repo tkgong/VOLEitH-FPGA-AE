@@ -1,0 +1,11 @@
+results/
+baseline/target/
+__pycache__/
+fpga/build/work/
+fpga/bitstream/prover_rebuilt.xclbin
+*.pyc
+circuits/merkle_depth/merkle2/
+circuits/merkle_depth/merkle4/
+circuits/merkle_depth/merkle8/
+circuits/merkle_depth/merkle16/
+circuits/merkle_depth/merkle32/

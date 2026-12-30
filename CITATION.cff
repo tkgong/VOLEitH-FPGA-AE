@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+title: "VOLE-ocity: Speeding Up VOLE-in-the-Head Zero-Knowledge Proofs through HW-SW Co-design (artifact)"
+type: software
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+authors:
+  - family-names: Gong
+    given-names: Tengkai
+    affiliation: Northeastern University
+  - family-names: Sheybani
+    given-names: Nojan
+    affiliation: UC San Diego
+  - family-names: Xu
+    given-names: Xiaolin
+    affiliation: Northeastern University
+  - family-names: Koushanfar
+    given-names: Farinaz
+    affiliation: UC San Diego
+keywords:
+  - zero-knowledge proofs
+  - VOLE-in-the-Head
+  - FPGA
+  - hardware acceleration
+  - Boolean circuits
+preferred-citation:
+  type: conference-paper
+  title: "VOLE-ocity: Speeding Up VOLE-in-the-Head Zero-Knowledge Proofs through HW-SW Co-design"
+  authors:
+    - family-names: Gong
+      given-names: Tengkai
+    - family-names: Sheybani
+      given-names: Nojan
+    - family-names: Xu
+      given-names: Xiaolin
+    - family-names: Koushanfar
+      given-names: Farinaz
+  collection-title: "Proceedings of the International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '27)"
+  year: 2027
